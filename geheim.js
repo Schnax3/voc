@@ -10,7 +10,7 @@ async function entschluesseln(box, password) {
 }
 
 // Zeigt auf der Startseite den passwortgeschützten Link an (nur wenn geheim.json existiert, also beide Secrets gesetzt sind).
-// Das Passwort wird nicht gespeichert: nach dem Neuladen der Seite ist der Link wieder gesperrt (Wunsch #57).
+// Das richtige Passwort wird in diesem Browser gemerkt (nicht im Fortschritts-Export). Es gibt keinen Sperr-Knopf. Ändert sich das Passwort, wird neu gefragt.
 function mountGeheim(slot) {
   if (!slot) return;
   fetch('geheim.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(box => {
@@ -45,12 +45,13 @@ function mountGeheim(slot) {
     const open = async () => {
       $('#secret-msg').textContent = '';
       const password = $('#secret-pw').value;
-      try { show(await entschluesseln(box, password)); }
+      try { show(await entschluesseln(box, password)); LS.set('secretpw', password); }
       catch { $('#secret-msg').textContent = 'Falsches Passwort.'; }
     };
     $('#secret-open').onclick = open;
     $('#secret-pw').onkeydown = e => { if (e.key === 'Enter') open(); };
-    LS.set('secretpw', ''); // frühere Versionen haben das Passwort gemerkt: vergessen, es wird jedes Mal neu gefragt
+    const saved = LS.get('secretpw', '');
+    if (saved) entschluesseln(box, saved).then(show).catch(() => LS.set('secretpw', ''));
   }).catch(() => { /* kein geschützter Link vorhanden */ });
 }
 if (typeof module !== 'undefined') module.exports = { entschluesseln };
