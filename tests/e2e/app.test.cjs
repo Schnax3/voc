@@ -1052,16 +1052,21 @@ test('Audio-Link auf der Startseite: nur mit Passwort sichtbar, nur wenn geheim.
   await page.fill('#secret-pw', 'klasse2026'); await page.press('#secret-pw', 'Enter');
   await page.waitForSelector('#secret-link a');
   assert.equal(await page.getAttribute('#secret-link a', 'href'), link);
+  // gemerkt: beim erneuten Öffnen der Einstellungen ist der Link gleich da
+  await page.reload(); await page.waitForSelector('#secret-link a');
+  assert.equal(await page.isHidden('#secret-form'), true);
   assert.equal(await page.locator('#secret-link button').count(), 0, 'kein Sperr-Knopf');
-  // Das Passwort wird nicht gemerkt (Wunsch #57): nach dem Neuladen ist der Link wieder gesperrt
+  await page.evaluate(() => { for (const k of Object.keys(localStorage)) if (k.endsWith('secretpw')) localStorage.removeItem(k); });
+  await page.reload(); await page.waitForSelector('#sec-secret'); await page.waitForTimeout(500);
+  assert.equal(await page.locator('#secret-link a').count(), 0);
+  // geändertes Passwort (neue geheim.json): gemerktes Passwort passt nicht mehr, es wird wieder gefragt
+  await page.fill('#secret-pw', 'klasse2026'); await page.click('#secret-open'); await page.waitForSelector('#secret-link a');
+  const neu = encrypt(link, 'anders');
+  await context.unroute('**/geheim.json');
+  await context.route('**/geheim.json', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify(neu) }));
   await page.reload(); await page.waitForSelector('#sec-secret'); await page.waitForTimeout(500);
   assert.equal(await page.locator('#secret-link a').count(), 0);
   assert.equal(await page.isHidden('#secret-form'), false);
-  assert.equal(await page.evaluate(() => Object.keys(localStorage).some(k => k.endsWith('secretpw') && localStorage.getItem(k) && localStorage.getItem(k) !== '""')), false, 'nichts gespeichert');
-  // alte Versionen haben das Passwort gespeichert: es wird beim Start gelöscht und nicht benutzt
-  await page.evaluate(() => localStorage.setItem('vk:secretpw', JSON.stringify('klasse2026')));
-  await page.reload(); await page.waitForSelector('#sec-secret'); await page.waitForTimeout(500);
-  assert.equal(await page.locator('#secret-link a').count(), 0);
   await context.close();
 });
 
