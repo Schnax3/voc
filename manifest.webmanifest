@@ -3,6 +3,7 @@
   "short_name": "Vokabeln",
   "description": "Französisch-Vokabeln üben mit Lernkasten (Leitner-System)",
   "lang": "de",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

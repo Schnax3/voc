@@ -89,6 +89,7 @@ function applyLogo() {
   const cfg = getLogo(), custom = isCustomLogo(cfg), small = logoSmall();
   const link = sel => document.querySelector(sel);
   link('link[rel="icon"]').href = small;
+  link('#ico').href = custom ? small : 'favicon.ico'; // .ico nur beim Standard-Logo
   link('link[rel="apple-touch-icon"]').href = custom ? logoDataUrl(cfg, 180) : 'icons/icon-180.png';
   document.querySelectorAll('img.logo').forEach(img => { img.src = small; });
   const manifest = link('link[rel="manifest"]');
