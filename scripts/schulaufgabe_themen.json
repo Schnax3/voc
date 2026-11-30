@@ -451,10 +451,10 @@
       "typ": "verneinung",
       "aufgabe": "Verneine den Satz. Ersetze quelqu'un durch personne und quelque chose durch rien.",
       "merk": [
-        "ne … pas, ne … plus (nicht mehr), ne … jamais (nie) stehen um das konjugierte Verb: Je ne mange jamais de viande.",
-        "ne … personne (niemanden) und ne … rien (nichts): Je ne vois personne. Je ne mange rien.",
-        "Im Passé composé steht rien vor dem Partizip, personne danach: Je n'ai rien vu. Je n'ai vu personne.",
-        "Mit Infinitiv: Je ne veux rien manger. Je ne veux inviter personne.",
+        "ne … pas, ne … plus (nicht mehr), ne … jamais (nie) umschließen in einfachen Zeiten das konjugierte Verb: Je ne mange jamais de viande. In zusammengesetzten Zeiten (Passé composé, futur composé) und bei Modalverben umschließen sie das Hilfs- bzw. Modalverb: Je n'ai jamais mangé de viande. Je ne vais jamais manger de viande.",
+        "ne … personne (niemanden) und ne … rien (nichts) umschließen nur in einfachen Zeiten (z. B. présent) das Verb: Je ne vois personne. Je ne mange rien.",
+        "Im Passé composé umschließt ne … das Hilfsverb. rien steht vor dem Partizip, personne dahinter: Je n'ai rien vu. Vous n'avez trouvé personne.",
+        "Mit Infinitiv, im futur composé und bei Modalverben umschließt ne … das konjugierte Verb (Hilfs-/Modalverb). rien steht vor dem Infinitiv, personne dahinter: Je ne veux rien manger. Je ne veux inviter personne. Il ne va rien dire.",
         "Personne und rien können Subjekt sein, dann steht ne danach: Personne ne parle. Rien n'est facile. Hier gibt es kein pas.",
         "Vor einem Vokal wird ne zu n': Il n'a rien dit."
       ],
@@ -464,14 +464,14 @@
           "antworten": [
             "Je ne vois personne."
           ],
-          "erkl": "quelqu'un wird zu personne. ne und personne umschließen das Verb: Je ne vois personne."
+          "erkl": "quelqu'un wird zu personne. Im Présent umschließen ne und personne das Verb: Je ne vois personne."
         },
         {
           "q": "Elle mange quelque chose.",
           "antworten": [
             "Elle ne mange rien."
           ],
-          "erkl": "quelque chose wird zu rien. ne … rien umschließt das Verb."
+          "erkl": "quelque chose wird zu rien. Im Présent umschließt ne … rien das Verb."
         },
         {
           "q": "Quelqu'un parle.",
@@ -534,7 +534,7 @@
           "antworten": [
             "Tu ne connais personne ici."
           ],
-          "erkl": "ne … personne umschließt das Verb, ici bleibt am Ende."
+          "erkl": "Im Présent umschließt ne … personne das Verb, ici bleibt am Ende."
         },
         {
           "q": "Ils ont acheté quelque chose.",

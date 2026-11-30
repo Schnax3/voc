@@ -161,6 +161,28 @@ class WriteOutputsTests(unittest.TestCase):
             records = json.loads((root / "new-module" / "database.json").read_text(encoding="utf-8"))
             self.assertIsNone(records[0]["image"])
 
+class CarryAssetsTests(unittest.TestCase):
+    def test_reimport_keeps_added_image_and_audio(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            module = root / "mod"
+            module.mkdir()
+            (module / "Haus.jpg").write_bytes(b"x")
+            (module / "maison.mp3").write_bytes(b"x")
+            (module / "database.json").write_text(json.dumps([
+                {"german": "Haus", "french": "une maison", "vocabulary": "une maison", "image": "Haus.jpg", "audio": "maison.mp3"},
+                {"german": "Baum", "french": "un arbre", "vocabulary": "un arbre", "image": "weg.jpg", "audio": None},
+            ]), encoding="utf-8")
+            (module / ".vocabulary-import.json").write_text("{}", encoding="utf-8")
+            new = [{"german": "Haus", "french": "une maison", "vocabulary": "une maison", "image": None, "audio": None},
+                   {"german": "Baum", "french": "un arbre", "vocabulary": "un arbre", "image": None, "audio": None}]
+            with patch("scripts.import_vocabulary.ROOT", root):
+                _write_outputs({"mod": (new, ["https://example.test/a.html"], False)})
+            records = json.loads((module / "database.json").read_text(encoding="utf-8"))
+        self.assertEqual((records[0]["image"], records[0]["audio"]), ("Haus.jpg", "maison.mp3"))
+        self.assertIsNone(records[1]["image"], "fehlende Datei wird nicht übernommen")
+
+
 class ReadSourcesTests(unittest.TestCase):
     def _read(self, body):
         with tempfile.TemporaryDirectory() as temporary:

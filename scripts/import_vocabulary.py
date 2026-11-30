@@ -289,6 +289,31 @@ def merge_records(
     return merged
 
 
+def carry_assets(
+    records: list[dict[str, str | None]],
+    existing: list[dict[str, str | None]],
+    directory: Path,
+) -> list[dict[str, str | None]]:
+    """Übernimmt von Hand oder per Action ergänzte Bilder/Audios (Feld image/audio) in neu erzeugte Einträge.
+
+    Nicht zusammengeführte Lektionen werden bei jedem Import neu erzeugt; ohne diese Übernahme gingen
+    nachträglich zugeordnete Dateien (scripts/bilder_zuordnen.py, scripts/audio_zuordnen.py) wieder verloren.
+    Gleiche Karte = gleiche französische und deutsche Seite; die Datei muss im Ordner noch existieren.
+    """
+    old = {(record.get("french"), record.get("german")): record for record in existing if isinstance(record, dict)}
+    result = []
+    for record in records:
+        record = dict(record)
+        previous = old.get((record.get("french"), record.get("german")))
+        if previous:
+            for key in ("image", "audio"):
+                name = previous.get(key)
+                if not record.get(key) and isinstance(name, str) and name and (directory / name).is_file():
+                    record[key] = name
+        result.append(record)
+    return result
+
+
 def _write_outputs(
     outputs: dict[str, tuple[list[dict[str, str | None]], list[str], bool]],
 ) -> None:
@@ -327,6 +352,13 @@ def _write_outputs(
             records = merge_records(existing_records, records)
         else:
             database_path = directory / "database.json"
+            if database_path.is_file():
+                try:
+                    old_records = json.loads(database_path.read_text(encoding="utf-8-sig"))
+                except json.JSONDecodeError:
+                    old_records = []
+                if isinstance(old_records, list):
+                    records = carry_assets(records, old_records, directory)
         records = strip_inline_assets(records)
         database_path.write_text(json.dumps(records, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         (directory / ".vocabulary-import.json").write_text(

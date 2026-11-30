@@ -1,0 +1,263 @@
+#!/usr/bin/env python3
+"""Ergänzt fehlende Bilder bei Vokabelkarten mit lizenzfreien Bildern von Wikimedia Commons (mit Google Gemini).
+
+Für jede Karte ohne Bild:
+  1. Gemini entscheidet, ob sich der Begriff abbilden lässt (Gegenstände, Orte, Tiere, einfache Handlungen; keine
+     abstrakten Wörter, Verneinungen oder Grammatik) und nennt englische Suchbegriffe.
+  2. Wikimedia Commons wird durchsucht. Zugelassen sind NUR gemeinfreie Bilder und CC0 (Public Domain, PD, CC0),
+     weil dafür keine Namensnennung nötig ist. Nur JPEG/PNG, keine winzigen Bilder.
+  3. Gemini wählt aus den Treffern (Titel, Beschreibung) das passendste Bild oder keins (Personen, Logos, Karten,
+     Texttafeln und Mehrdeutiges werden abgelehnt).
+  4. Das Bild (Breite 640 px) wird in den Lektionsordner gespeichert, das Feld "image" der Karte gesetzt, und
+     Urheber, Lizenz und Quelle landen in <Ordner>/bilder-lizenzen.json.
+
+Aufruf:  python scripts/bilder_zuordnen.py [Ordner ...] [--dry-run] [--max N]
+Ohne Ordner: alle Ordner unter lektionen/. Benötigt Netzwerk und GEMINI_API_KEY (läuft in der Action).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+import time
+import unicodedata
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+COMMONS = "https://commons.wikimedia.org/w/api.php"
+USER_AGENT = "voc-bilder-zuordnen/1.0 (https://github.com/Schnax3/voc; Vokabeltrainer, lizenzfreie Bilder)"
+MAX_BYTES = 600_000
+ALLOWED_MIME = {"image/jpeg": ".jpg", "image/png": ".png"}
+SEARCH_TERMS_PER_CARD = 2
+CANDIDATES_PER_CARD = 6
+
+PLAN_SYSTEM = """Du hilfst, Vokabelkarten (Französisch-Deutsch, Schulbuch Découvertes 3) mit Bildern zu versehen.
+Für jede Karte entscheidest du, ob ein einzelnes, eindeutiges Foto oder eine Zeichnung den Begriff gut zeigen kann.
+bildbar = true nur für konkrete Dinge, Orte, Tiere, Berufe/Tätigkeiten mit klarem Motiv oder einfache Handlungen.
+bildbar = false für abstrakte Wörter, Verneinungen, Grammatik, Gefühle, Konjunktionen, Redewendungen, ganze Sätze mit Nebensinn.
+Gib 1 bis 2 kurze ENGLISCHE Suchbegriffe für Wikimedia Commons (konkretes Motiv, ohne Zusatzwörter wie "image").
+Antworte NUR mit JSON: {"karten":[{"nr":<nr>,"bildbar":true|false,"suche":["term"]}]}"""
+
+PICK_SYSTEM = """Du wählst für Vokabelkarten das passende Bild aus Treffern von Wikimedia Commons.
+Zu jeder Karte bekommst du den Begriff (französisch/deutsch) und nummerierte Kandidaten mit Dateititel und Beschreibung.
+Wähle nur ein Bild, wenn der Titel/die Beschreibung eindeutig zeigt, dass es genau den Begriff zeigt.
+Lehne ab (wahl = null): erkennbare Personen, Logos, Karten, Diagramme, Tafeln mit Text, Wappen, Kunstwerke mit anderem Motiv,
+Bilder, die nur zufällig das Wort enthalten, und alles Unsichere.
+Antworte NUR mit JSON: {"karten":[{"nr":<nr>,"wahl":<Kandidatennummer oder null>}]}"""
+
+
+def safe_name(text: str) -> str:
+    text = unicodedata.normalize("NFC", text).replace("/", "-")
+    text = re.sub(r'[\\:*?"<>|\r\n\t]+', " ", text)
+    text = re.sub(r"\s+", " ", text).strip(" .")
+    return text[:60] or "bild"
+
+
+def free_license(short_name: str) -> bool:
+    """Nur gemeinfrei/CC0: dafür ist keine Namensnennung nötig."""
+    name = (short_name or "").casefold()
+    if any(bad in name for bad in ("cc by", "cc-by", "gfdl", "fair use", "non-commercial", "copyrighted")):
+        return False
+    return "cc0" in name or "public domain" in name or name.startswith("pd") or name == "pd"
+
+
+def strip_html(text: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text or "")).strip()
+
+
+def http_get(url: str, timeout: int = 60) -> bytes:
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        return response.read(MAX_BYTES + 1)
+
+
+def search_commons(term: str, get=http_get) -> list[dict]:
+    params = {
+        "action": "query", "format": "json", "generator": "search", "gsrnamespace": "6",
+        "gsrsearch": f"{term} filetype:bitmap", "gsrlimit": "15", "prop": "imageinfo",
+        "iiprop": "url|mime|size|extmetadata", "iiurlwidth": "640",
+        "iiextmetadatafilter": "LicenseShortName|Artist|ImageDescription|ObjectName",
+    }
+    body = get(COMMONS + "?" + urllib.parse.urlencode(params))
+    pages = (json.loads(body.decode("utf-8")).get("query") or {}).get("pages") or {}
+    found = []
+    for page in sorted(pages.values(), key=lambda p: p.get("index", 0)):
+        info = (page.get("imageinfo") or [{}])[0]
+        meta = info.get("extmetadata") or {}
+        mime = info.get("mime")
+        if mime not in ALLOWED_MIME or not info.get("thumburl"):
+            continue
+        if min(info.get("width", 0), info.get("height", 0)) < 300:
+            continue
+        licence = (meta.get("LicenseShortName") or {}).get("value", "")
+        if not free_license(licence):
+            continue
+        found.append({
+            "titel": page.get("title", ""),
+            "beschreibung": strip_html((meta.get("ImageDescription") or {}).get("value", ""))[:200],
+            "autor": strip_html((meta.get("Artist") or {}).get("value", ""))[:120],
+            "lizenz": licence,
+            "seite": info.get("descriptionurl", ""),
+            "datei": info["thumburl"],
+            "mime": mime,
+        })
+    return found
+
+
+def _gemini(system: str, user: str) -> dict:
+    from ki_issue import ask_gemini
+
+    if not os.environ.get("GEMINI_API_KEY"):
+        raise RuntimeError("Kein GEMINI_API_KEY gesetzt")
+    return ask_gemini(system, user)
+
+
+def plan_cards(cards: list[dict], ask) -> dict[int, list[str]]:
+    """nr -> Suchbegriffe, nur für abbildbare Karten."""
+    payload = [{"nr": c["nr"], "franzoesisch": c["vocabulary"] or c["french"], "satz": c["french"], "deutsch": c["german"]} for c in cards]
+    answer = ask(PLAN_SYSTEM, json.dumps({"karten": payload}, ensure_ascii=False, indent=1))
+    valid = {c["nr"] for c in cards}
+    result: dict[int, list[str]] = {}
+    for item in (answer.get("karten") if isinstance(answer, dict) else None) or []:
+        if not isinstance(item, dict) or item.get("nr") not in valid or item.get("bildbar") is not True:
+            continue
+        terms = [t.strip() for t in (item.get("suche") or []) if isinstance(t, str) and t.strip()]
+        if terms:
+            result[item["nr"]] = terms[:SEARCH_TERMS_PER_CARD]
+    return result
+
+
+def pick_images(entries: list[dict], ask) -> dict[int, int]:
+    """nr -> Index in der Kandidatenliste der Karte (nur gültige Wahlen)."""
+    payload = [{"nr": e["nr"], "franzoesisch": e["vocabulary"], "deutsch": e["german"],
+                "kandidaten": [{"nr": i, "titel": c["titel"], "beschreibung": c["beschreibung"]} for i, c in enumerate(e["kandidaten"])]}
+               for e in entries]
+    answer = ask(PICK_SYSTEM, json.dumps({"karten": payload}, ensure_ascii=False, indent=1))
+    sizes = {e["nr"]: len(e["kandidaten"]) for e in entries}
+    result: dict[int, int] = {}
+    for item in (answer.get("karten") if isinstance(answer, dict) else None) or []:
+        if not isinstance(item, dict) or item.get("nr") not in sizes:
+            continue
+        choice = item.get("wahl")
+        if isinstance(choice, bool) or not isinstance(choice, int) or not 0 <= choice < sizes[item["nr"]]:
+            continue
+        result.setdefault(item["nr"], choice)
+    return result
+
+
+def unique_path(folder: Path, base: str, ext: str) -> Path:
+    path = folder / f"{base}{ext}"
+    n = 2
+    while path.exists():
+        path = folder / f"{base} {n}{ext}"
+        n += 1
+    return path
+
+
+def process(folder: Path, dry_run=False, limit=40, ask=None, get=http_get, pause=1.0) -> dict:
+    databases = sorted(folder.glob("database*.json"))
+    if not databases:
+        return {"folder": str(folder), "skipped": "keine database*.json"}
+    db = databases[0]
+    data = json.loads(db.read_text(encoding="utf-8-sig"))
+    ask = ask or _gemini
+    todo = [{"nr": i, "vocabulary": c.get("vocabulary") or "", "french": c.get("french") or "", "german": c.get("german") or ""}
+            for i, c in enumerate(data) if not (c.get("image") and (folder / c["image"]).is_file())][:limit]
+    summary = {"folder": str(folder), "ohne_bild": len(todo), "ergaenzt": {}, "nicht_bildbar": 0, "ohne_treffer": 0, "fehler": None}
+    if not todo:
+        return summary
+    try:
+        plan = plan_cards(todo, ask)
+        summary["nicht_bildbar"] = len(todo) - len(plan)
+        entries = []
+        for card in todo:
+            terms = plan.get(card["nr"])
+            if not terms:
+                continue
+            candidates, seen = [], set()
+            for term in terms:
+                try:
+                    hits = search_commons(term, get)
+                except Exception as error:  # einzelne Suche darf nicht alles abbrechen
+                    summary["fehler"] = f"Suche '{term}': {error}"
+                    hits = []
+                for hit in hits:
+                    if hit["seite"] not in seen:
+                        seen.add(hit["seite"])
+                        candidates.append(hit)
+                time.sleep(pause)
+            if candidates:
+                entries.append({**card, "kandidaten": candidates[:CANDIDATES_PER_CARD]})
+            else:
+                summary["ohne_treffer"] += 1
+        picks = pick_images(entries, ask) if entries else {}
+        licences_path = folder / "bilder-lizenzen.json"
+        licences = json.loads(licences_path.read_text(encoding="utf-8")) if licences_path.is_file() else {}
+        for entry in entries:
+            choice = picks.get(entry["nr"])
+            if choice is None:
+                summary["ohne_treffer"] += 1
+                continue
+            hit = entry["kandidaten"][choice]
+            summary["ergaenzt"][entry["german"]] = {"titel": hit["titel"], "lizenz": hit["lizenz"], "seite": hit["seite"]}
+            if dry_run:
+                continue
+            body = get(hit["datei"])
+            if len(body) > MAX_BYTES or len(body) < 1000:
+                summary["ergaenzt"].pop(entry["german"])
+                summary["ohne_treffer"] += 1
+                continue
+            path = unique_path(folder, safe_name(entry["german"]), ALLOWED_MIME[hit["mime"]])
+            path.write_bytes(body)
+            data[entry["nr"]]["image"] = path.name
+            licences[path.name] = {"titel": hit["titel"], "autor": hit["autor"], "lizenz": hit["lizenz"], "quelle": hit["seite"]}
+            time.sleep(pause)
+        if summary["ergaenzt"] and not dry_run:
+            db.write_text(json.dumps(data, ensure_ascii=False, indent=4 if db.read_text(encoding="utf-8-sig").startswith("[\n    ") else 2) + "\n", encoding="utf-8")
+            licences_path.write_text(json.dumps(licences, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    except Exception as error:
+        summary["fehler"] = str(error)
+    return summary
+
+
+def report(results: list[dict]) -> str:
+    lines = ["## Bilder zuordnen", ""]
+    for r in results:
+        lines.append(f"### {r['folder']}")
+        if r.get("skipped"):
+            lines += [f"Übersprungen: {r['skipped']}", ""]
+            continue
+        lines.append(f"Karten ohne Bild (in diesem Lauf): {r['ohne_bild']} · nicht abbildbar: {r['nicht_bildbar']} · ohne passenden Treffer: {r['ohne_treffer']}")
+        for german, info in r["ergaenzt"].items():
+            lines.append(f"- **{german}** ← [{info['titel']}]({info['seite']}) ({info['lizenz']})")
+        if r.get("fehler"):
+            lines.append(f"- ⚠️ {r['fehler']}")
+        lines.append("")
+    return "\n".join(lines)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("folders", nargs="*", help="Lektionsordner (Standard: alle unter lektionen/)")
+    parser.add_argument("--dry-run", action="store_true", help="nichts speichern, nur anzeigen")
+    parser.add_argument("--max", type=int, default=40, help="höchstens so viele Karten je Ordner pro Lauf (Standard 40)")
+    args = parser.parse_args()
+    folders = [Path(f) for f in args.folders] or sorted((ROOT / "lektionen").iterdir())
+    results = [process(f, dry_run=args.dry_run, limit=args.max) for f in folders if f.is_dir()]
+    text = report(results)
+    print(text)
+    summary_file = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary_file:
+        with open(summary_file, "a", encoding="utf-8") as handle:
+            handle.write(text + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

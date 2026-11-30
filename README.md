@@ -151,6 +151,16 @@ ordnet Dateien ohne Karte der passenden Vokabel zu und committet die Änderung. 
 bleibt liegen und steht in der Zusammenfassung des Laufs. Lokal: `python scripts/audio_zuordnen.py lektionen/dec2-u7a --dry-run`.
 Benötigt das Secret `GEMINI_API_KEY` (wie die KI-Issues); ohne Schlüssel gibt es nur die exakten Treffer.
 
+## Bilder automatisch ergänzen (Gemini + Wikimedia Commons)
+
+Die Action **Bilder ergänzen (KI)** (`.github/workflows/bilder-zuordnen.yml`, Skript `scripts/bilder_zuordnen.py`) sucht für Karten ohne Bild
+lizenzfreie Bilder. Gemini entscheidet, ob sich ein Begriff abbilden lässt (Konkretes ja, Abstraktes und Grammatik nein), nennt englische
+Suchbegriffe und wählt aus den Treffern das passende Bild oder keins. Zugelassen sind **nur gemeinfreie Bilder und CC0** (keine Namensnennung nötig),
+nur JPEG/PNG, mindestens 300 px. Das Bild (640 px breit) kommt in den Lektionsordner, Titel, Urheber, Lizenz und Quelle stehen in
+`<Ordner>/bilder-lizenzen.json`. Nur manuell starten (Actions → Bilder ergänzen (KI) → Run workflow), zuerst mit „trocken = true“; dann steht
+in der Zusammenfassung des Laufs, welches Bild zu welcher Karte käme. Ohne Gemini-Auswahl und Quelle wird nichts gespeichert. Nachträglich
+ergänzte Bilder und Audios überstehen den Vokabel-Import (`carry_assets` in `scripts/import_vocabulary.py`). Lokal: `python scripts/bilder_zuordnen.py lektionen/dec3-u2-a --dry-run`.
+
 ## Audio-Link (Passwort)
 
 Startseite, Bereich „Audio-Link“ (direkt über der Kachel „Schulaufgabe vorbereiten“): ein Link (z. B. Drive-Ordner der Klasse), der nur mit Passwort sichtbar ist. Link und Passwort
