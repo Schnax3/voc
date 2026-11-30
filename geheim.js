@@ -20,10 +20,15 @@ function mountGeheim(slot) {
       <p class="hint" id="secret-hint">Der Audio-Link ist mit einem Passwort geschützt. Du bekommst das Passwort über den WhatsApp-Klassengruppenchat.</p>
       <button id="secret-hint-btn" class="linklike" type="button" aria-expanded="false" hidden>Hinweis</button>
       <p class="hint" id="secret-hint-text" hidden></p>
-      <div class="opts" id="secret-form"><label>Passwort <input type="password" id="secret-pw" autocomplete="off" spellcheck="false"></label></div>
+      <div class="opts" id="secret-form"><label>Passwort <input type="password" id="secret-pw" autocomplete="off" spellcheck="false"></label>
+        <fieldset id="secret-stay" style="border:0;padding:0;margin:8px 0 0"><legend>Angemeldet bleiben</legend>
+          <label><input type="radio" name="secret-stay" id="secret-stay-yes" value="yes"> Ja</label>
+          <label style="margin-left:14px"><input type="radio" name="secret-stay" id="secret-stay-no" value="no" checked> Nein</label>
+        </fieldset></div>
       <div class="btns small" id="secret-btns"><button id="secret-open" type="button" class="primary">Link anzeigen</button></div>
       <p class="hint" id="secret-msg" role="status"></p>
       <p id="secret-link" hidden></p>
+      <button id="secret-logout" class="linklike" type="button" hidden>Abmelden</button>
     </section>`;
     const $ = s => slot.querySelector(s);
     if (box.hint) {
@@ -39,13 +44,20 @@ function mountGeheim(slot) {
       if (!/^https?:\/\//i.test(link)) throw new Error('kein Link');
       const a = document.createElement('a');
       a.href = link; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'Audio-Link öffnen';
-      $('#secret-link').replaceChildren(a); $('#secret-link').hidden = false;
+      $('#secret-link').replaceChildren(a); $('#secret-link').hidden = false; $('#secret-logout').hidden = false;
       $('#secret-form').hidden = true; $('#secret-btns').hidden = true; $('#secret-pw').value = '';
+    };
+    // Abmelden: Passwort vergessen, der Link bleibt gesperrt, bis das Passwort wieder eingegeben wird
+    $('#secret-logout').onclick = () => {
+      LS.set('secretpw', '');
+      $('#secret-link').hidden = true; $('#secret-link').replaceChildren(); $('#secret-logout').hidden = true;
+      $('#secret-form').hidden = false; $('#secret-btns').hidden = false; $('#secret-msg').textContent = '';
+      $('#secret-stay-no').checked = true;
     };
     const open = async () => {
       $('#secret-msg').textContent = '';
       const password = $('#secret-pw').value;
-      try { show(await entschluesseln(box, password)); LS.set('secretpw', password); }
+      try { show(await entschluesseln(box, password)); LS.set('secretpw', $('#secret-stay-yes').checked ? password : ''); }
       catch { $('#secret-msg').textContent = 'Falsches Passwort.'; }
     };
     $('#secret-open').onclick = open;
