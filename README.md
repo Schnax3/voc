@@ -159,7 +159,7 @@ stehen **nie im Repo**, sondern in den Repository-Secrets (Settings → Secrets 
 „Du bekommst das Passwort über den WhatsApp-Klassengruppenchat.“). Beim Veröffentlichen verschlüsselt `scripts/encrypt_link.cjs` den Link (PBKDF2 + AES-256-GCM)
 zu `geheim.json`; die Seite enthält nur den verschlüsselten Text, `geheim.js` entschlüsselt ihn im Browser nach der Eingabe. Fehlt ein
 Secret, erscheint der Bereich nicht. Nach dem Ändern eines Secrets die Seite neu veröffentlichen (Actions → Deploy test page / Publish site).
-Das richtige Passwort wird im Browser gemerkt (ändert sich das Passwort, wird neu gefragt). Wer das Passwort kennt, kann den Link weitergeben; das Drive selbst sollte zusätzlich nur für die Klasse freigegeben sein.
+Beim ersten Mal gibt es die Auswahl „Angemeldet bleiben: Ja / Nein“ (Standard Nein). Bei Ja wird das richtige Passwort in diesem Browser gemerkt (ändert sich das Passwort, wird neu gefragt); „Abmelden“ vergisst es, der Link bleibt dann gesperrt, bis das Passwort wieder eingegeben wird. Wer das Passwort kennt, kann den Link weitergeben; das Drive selbst sollte zusätzlich nur für die Klasse freigegeben sein.
 
 ## Offline-Nutzung
 

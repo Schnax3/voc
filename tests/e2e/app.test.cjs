@@ -1049,18 +1049,29 @@ test('Audio-Link auf der Startseite: nur mit Passwort sichtbar, nur wenn geheim.
   await page.fill('#secret-pw', 'falsch'); await page.click('#secret-open');
   await page.waitForFunction(() => document.querySelector('#secret-msg').textContent.includes('Falsches Passwort'));
   assert.equal(await page.locator('#secret-link a').count(), 0);
+  assert.equal(await page.isChecked('#secret-stay-no'), true, 'Angemeldet bleiben ist standardmäßig Nein');
+  // Nein: nach dem Neuladen wieder gesperrt
   await page.fill('#secret-pw', 'klasse2026'); await page.press('#secret-pw', 'Enter');
   await page.waitForSelector('#secret-link a');
   assert.equal(await page.getAttribute('#secret-link a', 'href'), link);
-  // gemerkt: beim erneuten Öffnen der Einstellungen ist der Link gleich da
+  assert.equal(await page.isVisible('#secret-logout'), true);
+  await page.reload(); await page.waitForSelector('#sec-secret'); await page.waitForTimeout(500);
+  assert.equal(await page.locator('#secret-link a').count(), 0, 'ohne Angemeldet bleiben ist der Link nach dem Neuladen gesperrt');
+  assert.equal(await page.isHidden('#secret-logout'), true);
+  // Ja: bleibt auch nach dem Neuladen angemeldet
+  await page.fill('#secret-pw', 'klasse2026'); await page.check('#secret-stay-yes'); await page.click('#secret-open');
+  await page.waitForSelector('#secret-link a');
   await page.reload(); await page.waitForSelector('#secret-link a');
   assert.equal(await page.isHidden('#secret-form'), true);
-  assert.equal(await page.locator('#secret-link button').count(), 0, 'kein Sperr-Knopf');
-  await page.evaluate(() => { for (const k of Object.keys(localStorage)) if (k.endsWith('secretpw')) localStorage.removeItem(k); });
+  // Abmelden: gesperrt, auch nach dem Neuladen, bis das Passwort wieder eingegeben wird
+  await page.click('#secret-logout');
+  assert.equal(await page.isHidden('#secret-link'), true);
+  assert.equal(await page.isHidden('#secret-form'), false);
+  assert.equal(await page.isChecked('#secret-stay-no'), true);
   await page.reload(); await page.waitForSelector('#sec-secret'); await page.waitForTimeout(500);
   assert.equal(await page.locator('#secret-link a').count(), 0);
   // geändertes Passwort (neue geheim.json): gemerktes Passwort passt nicht mehr, es wird wieder gefragt
-  await page.fill('#secret-pw', 'klasse2026'); await page.click('#secret-open'); await page.waitForSelector('#secret-link a');
+  await page.fill('#secret-pw', 'klasse2026'); await page.check('#secret-stay-yes'); await page.click('#secret-open'); await page.waitForSelector('#secret-link a');
   const neu = encrypt(link, 'anders');
   await context.unroute('**/geheim.json');
   await context.route('**/geheim.json', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify(neu) }));
