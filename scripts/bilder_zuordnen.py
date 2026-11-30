@@ -40,7 +40,8 @@ CANDIDATES_PER_CARD = 6
 PLAN_SYSTEM = """Du hilfst, Vokabelkarten (Französisch-Deutsch, Schulbuch Découvertes 3) mit Bildern zu versehen.
 Für jede Karte entscheidest du, ob ein einzelnes, eindeutiges Foto oder eine Zeichnung den Begriff gut zeigen kann.
 bildbar = true nur für konkrete Dinge, Orte, Tiere, Berufe/Tätigkeiten mit klarem Motiv oder einfache Handlungen.
-bildbar = false für abstrakte Wörter, Verneinungen, Grammatik, Gefühle, Konjunktionen, Redewendungen, ganze Sätze mit Nebensinn.
+bildbar = false für abstrakte Wörter, Verneinungen, Grammatik, Gefühle, Konjunktionen, Redewendungen, ganze Sätze mit Nebensinn,
+Verben ohne klares Bild (z. B. durchsuchen, wühlen, berühren) und alles, wofür Fotos nur zu Krieg, Gewalt oder Politik führen würden.
 Gib 1 bis 2 kurze ENGLISCHE Suchbegriffe für Wikimedia Commons (konkretes Motiv, ohne Zusatzwörter wie "image").
 Antworte NUR mit JSON: {"karten":[{"nr":<nr>,"bildbar":true|false,"suche":["term"]}]}"""
 
@@ -49,6 +50,9 @@ Zu jeder Karte bekommst du den Begriff (französisch/deutsch) und nummerierte Ka
 Wähle nur ein Bild, wenn der Titel/die Beschreibung eindeutig zeigt, dass es genau den Begriff zeigt.
 Lehne ab (wahl = null): erkennbare Personen, Logos, Karten, Diagramme, Tafeln mit Text, Wappen, Kunstwerke mit anderem Motiv,
 Bilder, die nur zufällig das Wort enthalten, und alles Unsichere.
+Die App wird in der Schule benutzt: lehne außerdem alles mit Militär, Waffen, Gewalt, Krieg, Nachrichten- oder Regierungsfotos
+(z. B. Defense.gov), Werbung, Spielzeug/Luftballons statt des echten Motivs und alles Anstößige ab.
+Bevorzuge schlichte Fotos oder Zeichnungen, auf denen genau das Gesuchte der Hauptgegenstand ist.
 Antworte NUR mit JSON: {"karten":[{"nr":<nr>,"wahl":<Kandidatennummer oder null>}]}"""
 
 
