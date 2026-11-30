@@ -1,0 +1,75 @@
+name: Bilder ergänzen (KI)
+
+# Sucht für Karten ohne Bild lizenzfreie Bilder (nur gemeinfrei/CC0) auf Wikimedia Commons; Gemini wählt Suchbegriffe
+# und das passende Bild (siehe scripts/bilder_zuordnen.py). Bilder landen im Lektionsordner, Urheber/Lizenz/Quelle in
+# <Ordner>/bilder-lizenzen.json. Nur manuell starten: erst mit "trocken = true" ansehen, dann ohne.
+# Benötigt das Secret GEMINI_API_KEY (wie die KI-Issues).
+on:
+  workflow_dispatch:
+    inputs:
+      ordner:
+        description: "Lektionsordner, z. B. lektionen/dec3-u2-a (leer = alle)"
+        required: false
+      trocken:
+        description: "Nur anzeigen, nichts speichern (true/false)"
+        required: false
+        default: "true"
+      maximal:
+        description: "Höchstens so viele Karten je Ordner"
+        required: false
+        default: "40"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: data-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+
+jobs:
+  bilder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Bilder suchen
+        env:
+          ORDNER: ${{ inputs.ordner }}
+          TROCKEN: ${{ inputs.trocken }}
+          MAXIMAL: ${{ inputs.maximal }}
+        run: |
+          args=(--max "${MAXIMAL:-40}")
+          [ "$TROCKEN" != "false" ] && args+=(--dry-run)
+          [ -n "$ORDNER" ] && args+=("$ORDNER")
+          python scripts/bilder_zuordnen.py "${args[@]}"
+
+      - name: Commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TROCKEN: ${{ inputs.trocken }}
+        run: |
+          [ "$TROCKEN" != "false" ] && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all
+          if git diff --cached --quiet; then
+            echo "Keine neuen Bilder."
+            exit 0
+          fi
+          git commit -m "Bilder aus Wikimedia Commons ergänzt (gemeinfrei/CC0)"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push
+          if [ "$GITHUB_REF_NAME" = "main" ]; then pages=pages.yml; else pages=pages-dev.yml; fi
+          gh workflow run "$pages" --ref "$GITHUB_REF_NAME" || echo "Pages-Workflow $pages nicht gestartet"
