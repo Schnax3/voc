@@ -38,7 +38,7 @@
     "french": "Le mécanicien a réparé la voiture. Maintenant, il rend la clé à la dame.",
     "german": "zurückgeben",
     "vocabulary": "rendre",
-    "image": null,
+    "image": "zurückgeben.jpg",
     "audio": null
   },
   {
@@ -115,7 +115,7 @@
     "french": "J'aime bien dessiner.",
     "german": "zeichnen",
     "vocabulary": "dessiner",
-    "image": null,
+    "image": "zeichnen.jpg",
     "audio": null
   },
   {
@@ -220,7 +220,7 @@
     "french": "Elle est furieuse / Il est furieux / Ils sont furieux / Elles sont furieuses.",
     "german": "wütend; auch: zornig",
     "vocabulary": "furieux",
-    "image": null,
+    "image": "wütend; auch zornig.png",
     "audio": null
   },
   {
