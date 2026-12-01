@@ -155,7 +155,7 @@ Benötigt das Secret `GEMINI_API_KEY` (wie die KI-Issues); ohne Schlüssel gibt 
 ## Bilder automatisch ergänzen (Gemini + Wikimedia Commons)
 
 Die Action **Bilder ergänzen (KI)** (`.github/workflows/bilder-zuordnen.yml`, Skript `scripts/bilder_zuordnen.py`) sucht für Karten ohne Bild
-lizenzfreie Bilder. Gemini entscheidet, ob sich ein Begriff abbilden lässt (Konkretes ja, Abstraktes und Grammatik nein), nennt englische
+lizenzfreie Bilder (Wikimedia Commons und Openverse). Gemini entscheidet, ob sich ein Begriff abbilden lässt (Konkretes ja, Abstraktes und Grammatik nein), nennt englische
 Suchbegriffe und wählt aus den Treffern das passende Bild oder keins. Zugelassen sind **nur gemeinfreie Bilder und CC0** (keine Namensnennung nötig),
 nur JPEG/PNG, mindestens 300 px. Das Bild (640 px breit) kommt in den Lektionsordner, Titel, Urheber, Lizenz und Quelle stehen in
 `<Ordner>/bilder-lizenzen.json`. Nur manuell starten (Actions → Bilder ergänzen (KI) → Run workflow), zuerst mit „trocken = true“; dann steht

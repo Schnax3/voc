@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Ergänzt fehlende Bilder bei Vokabelkarten mit lizenzfreien Bildern von Wikimedia Commons (mit Google Gemini).
+"""Ergänzt fehlende Bilder bei Vokabelkarten mit lizenzfreien Bildern von Wikimedia Commons und Openverse (mit Google Gemini).
 
 Für jede Karte ohne Bild:
   1. Gemini entscheidet, ob sich der Begriff abbilden lässt (Gegenstände, Orte, Tiere, einfache Handlungen; keine
      abstrakten Wörter, Verneinungen oder Grammatik) und nennt englische Suchbegriffe.
-  2. Wikimedia Commons wird durchsucht. Zugelassen sind NUR gemeinfreie Bilder und CC0 (Public Domain, PD, CC0),
+  2. Wikimedia Commons und Openverse werden durchsucht. Zugelassen sind NUR gemeinfreie Bilder und CC0 (Public Domain, PD, CC0),
      weil dafür keine Namensnennung nötig ist. Nur JPEG/PNG, keine winzigen Bilder.
   3. Gemini wählt aus den Treffern (Titel, Beschreibung) das passendste Bild oder keins (Personen, Logos, Karten,
      Texttafeln und Mehrdeutiges werden abgelehnt).
@@ -38,7 +38,7 @@ USER_AGENT = "voc-bilder-zuordnen/1.0 (https://github.com/Schnax3/voc; Vokabeltr
 MAX_BYTES = 600_000
 ALLOWED_MIME = {"image/jpeg": ".jpg", "image/png": ".png"}
 SEARCH_TERMS_PER_CARD = 2
-CANDIDATES_PER_CARD = 6
+CANDIDATES_PER_CARD = 8
 
 PLAN_SYSTEM = """Du hilfst, Vokabelkarten (Französisch-Deutsch, Schulbuch Découvertes 3) mit Bildern zu versehen.
 Für jede Karte entscheidest du, ob ein einzelnes, eindeutiges Foto oder eine Zeichnung den Begriff gut zeigen kann.
@@ -118,6 +118,48 @@ def search_commons(term: str, get=http_get) -> list[dict]:
             "mime": mime,
         })
     return found
+
+
+OPENVERSE = "https://api.openverse.org/v1/images/"
+OPENVERSE_MIME = {"jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png"}
+
+
+def search_openverse(term: str, get=http_get) -> list[dict]:
+    """Zweite Quelle: Openverse (durchsucht viele freie Archive). Nur CC0 und gemeinfrei (pdm), keine Inhalte für Erwachsene."""
+    params = {"q": term, "license": "cc0,pdm", "page_size": "15", "mature": "false", "category": "photograph,illustration"}
+    body = get(OPENVERSE + "?" + urllib.parse.urlencode(params))
+    found = []
+    for item in json.loads(body.decode("utf-8")).get("results") or []:
+        mime = OPENVERSE_MIME.get(str(item.get("filetype") or "").lower())
+        licence = {"cc0": "CC0", "pdm": "Public domain"}.get(str(item.get("license") or "").lower())
+        thumb, page = item.get("thumbnail") or "", item.get("foreign_landing_url") or ""
+        if not mime or not licence or not thumb or not page:
+            continue
+        if min(item.get("width") or 0, item.get("height") or 0) < 300:
+            continue
+        found.append({
+            "titel": strip_html(item.get("title") or "")[:120],
+            "beschreibung": strip_html(" ".join(t.get("name", "") for t in (item.get("tags") or [])[:8] if isinstance(t, dict)))[:200],
+            "autor": strip_html(item.get("creator") or "")[:120],
+            "lizenz": licence,
+            "seite": page,
+            "datei": thumb,
+            "mime": mime,
+            "herkunft": f"Openverse ({item.get('source') or '?'})",
+        })
+    return found
+
+
+SOURCES = (search_commons, search_openverse)
+
+
+def sniff_extension(body: bytes) -> str | None:
+    """Dateiendung nach Dateikopf (Openverse-Vorschaubilder können vom angegebenen Typ abweichen)."""
+    if body.startswith(b"\xff\xd8\xff"):
+        return ".jpg"
+    if body.startswith(b"\x89PNG\r\n\x1a\n"):
+        return ".png"
+    return None
 
 
 def _gemini(system: str, user: str) -> dict:
@@ -239,11 +281,12 @@ def process(folder: Path, dry_run=False, limit=40, ask=None, get=http_get, pause
                     continue
                 candidates, seen = [], set()
                 for term in terms:
-                    try:
-                        hits = search_commons(term, get)
-                    except Exception as error:  # einzelne Suche darf nicht alles abbrechen
-                        summary["fehler"] = f"Suche '{term}': {error}"
-                        hits = []
+                    hits = []
+                    for source in SOURCES:
+                        try:
+                            hits += source(term, get)[:4]
+                        except Exception as error:  # einzelne Suche/Quelle darf nicht alles abbrechen
+                            summary["fehler"] = f"Suche '{term}' ({source.__name__.removeprefix('search_')}): {error}"
                     for hit in hits:
                         if hit["seite"] not in seen and hit["seite"] not in rejected.get(card["key"], []):
                             seen.add(hit["seite"])
@@ -268,7 +311,7 @@ def process(folder: Path, dry_run=False, limit=40, ask=None, get=http_get, pause
         licences = json.loads(licences_path.read_text(encoding="utf-8")) if licences_path.is_file() else {}
         for nr, hit in sorted(proposals.items()):
             card = data[nr]
-            summary["ergaenzt"][card.get("german") or ""] = {"titel": hit["titel"], "lizenz": hit["lizenz"], "seite": hit["seite"]}
+            summary["ergaenzt"][card.get("german") or ""] = {"titel": hit["titel"], "lizenz": hit["lizenz"], "seite": hit["seite"], "herkunft": hit.get("herkunft", "Wikimedia Commons")}
             if dry_run:
                 continue
             try:
@@ -280,10 +323,15 @@ def process(folder: Path, dry_run=False, limit=40, ask=None, get=http_get, pause
                 summary["ergaenzt"].pop(card.get("german") or "")
                 summary["ohne_treffer"] += 1
                 continue
-            path = unique_path(folder, safe_name(card.get("german") or ""), ALLOWED_MIME[hit["mime"]])
+            extension = sniff_extension(body)
+            if extension is None:
+                summary["ergaenzt"].pop(card.get("german") or "")
+                summary["ohne_treffer"] += 1
+                continue
+            path = unique_path(folder, safe_name(card.get("german") or ""), extension)
             path.write_bytes(body)
             card["image"] = path.name
-            licences[path.name] = {"titel": hit["titel"], "autor": hit["autor"], "lizenz": hit["lizenz"], "quelle": hit["seite"]}
+            licences[path.name] = {"titel": hit["titel"], "autor": hit["autor"], "lizenz": hit["lizenz"], "quelle": hit["seite"], "herkunft": hit.get("herkunft", "Wikimedia Commons")}
             cache.pop(card_key(card), None)
             time.sleep(pause)
         if summary["ergaenzt"] and not dry_run:
@@ -364,7 +412,7 @@ def report(results: list[dict]) -> str:
             continue
         lines.append(f"Karten ohne Bild: {r['ohne_bild']} (davon schon gemerkt: {r['gemerkt']}) · nicht abbildbar: {r['nicht_bildbar']} · ohne passenden Treffer: {r['ohne_treffer']}")
         for german, info in r["ergaenzt"].items():
-            lines.append(f"- **{german}** ← [{info['titel']}]({info['seite']}) ({info['lizenz']})")
+            lines.append(f"- **{german}** ← [{info['titel']}]({info['seite']}) ({info['lizenz']}, {info.get('herkunft', 'Wikimedia Commons')})")
         if r.get("fehler"):
             lines.append(f"- ⚠️ {r['fehler']}")
         lines.append("")
