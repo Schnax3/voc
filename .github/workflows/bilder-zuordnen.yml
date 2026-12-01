@@ -2,7 +2,9 @@ name: Bilder ergänzen (KI)
 
 # Sucht für Karten ohne Bild lizenzfreie Bilder (nur gemeinfrei/CC0) auf Wikimedia Commons; Gemini wählt Suchbegriffe
 # und das passende Bild (siehe scripts/bilder_zuordnen.py). Bilder landen im Lektionsordner, Urheber/Lizenz/Quelle in
-# <Ordner>/bilder-lizenzen.json. Nur manuell starten: erst mit "trocken = true" ansehen, dann ohne.
+# <Ordner>/bilder-lizenzen.json. Nur manuell starten: erst mit "trocken = true" ansehen (die Vorschläge werden in
+# <Ordner>/bilder-vorschlaege.json gespeichert), dann ohne: das lädt nur die gemerkten Bilder, ohne neu zu suchen.
+# Ein unpassender Vorschlag wird vor dem zweiten Lauf aus bilder-vorschlaege.json gelöscht.
 # Benötigt das Secret GEMINI_API_KEY (wie die KI-Issues).
 on:
   workflow_dispatch:
@@ -14,6 +16,10 @@ on:
         description: "Nur anzeigen, nichts speichern (true/false)"
         required: false
         default: "true"
+      neu:
+        description: "Gemerkte Vorschläge ignorieren und alles neu suchen (true/false)"
+        required: false
+        default: "false"
       maximal:
         description: "Höchstens so viele Karten je Ordner"
         required: false
@@ -49,9 +55,11 @@ jobs:
           ORDNER: ${{ inputs.ordner }}
           TROCKEN: ${{ inputs.trocken }}
           MAXIMAL: ${{ inputs.maximal }}
+          NEU: ${{ inputs.neu }}
         run: |
           args=(--max "${MAXIMAL:-40}")
           [ "$TROCKEN" != "false" ] && args+=(--dry-run)
+          [ "$NEU" = "true" ] && args+=(--neu)
           [ -n "$ORDNER" ] && args+=("$ORDNER")
           python scripts/bilder_zuordnen.py "${args[@]}"
 
@@ -60,7 +68,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TROCKEN: ${{ inputs.trocken }}
         run: |
-          [ "$TROCKEN" != "false" ] && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add --all
@@ -68,8 +75,10 @@ jobs:
             echo "Keine neuen Bilder."
             exit 0
           fi
-          git commit -m "Bilder aus Wikimedia Commons ergänzt (gemeinfrei/CC0)"
+          if [ "$TROCKEN" != "false" ]; then msg="Bilder-Vorschläge gemerkt (Probelauf)"; else msg="Bilder aus Wikimedia Commons ergänzt (gemeinfrei/CC0)"; fi
+          git commit -m "$msg"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push
+          [ "$TROCKEN" != "false" ] && exit 0
           if [ "$GITHUB_REF_NAME" = "main" ]; then pages=pages.yml; else pages=pages-dev.yml; fi
           gh workflow run "$pages" --ref "$GITHUB_REF_NAME" || echo "Pages-Workflow $pages nicht gestartet"

@@ -158,7 +158,9 @@ lizenzfreie Bilder. Gemini entscheidet, ob sich ein Begriff abbilden lässt (Kon
 Suchbegriffe und wählt aus den Treffern das passende Bild oder keins. Zugelassen sind **nur gemeinfreie Bilder und CC0** (keine Namensnennung nötig),
 nur JPEG/PNG, mindestens 300 px. Das Bild (640 px breit) kommt in den Lektionsordner, Titel, Urheber, Lizenz und Quelle stehen in
 `<Ordner>/bilder-lizenzen.json`. Nur manuell starten (Actions → Bilder ergänzen (KI) → Run workflow), zuerst mit „trocken = true“; dann steht
-in der Zusammenfassung des Laufs, welches Bild zu welcher Karte käme. Ohne Gemini-Auswahl und Quelle wird nichts gespeichert. Nachträglich
+in der Zusammenfassung des Laufs, welches Bild zu welcher Karte käme. Die Vorschläge werden in `<Ordner>/bilder-vorschlaege.json` gemerkt
+(auch „kein Bild passt“): ein zweiter Lauf mit „trocken = false“ lädt nur die gemerkten Bilder herunter und sucht nichts neu. Ein unpassender
+Vorschlag wird vorher aus der Datei gelöscht; „neu = true“ sucht alles neu. Ohne Gemini-Auswahl und Quelle wird nichts gespeichert. Nachträglich
 ergänzte Bilder und Audios überstehen den Vokabel-Import (`carry_assets` in `scripts/import_vocabulary.py`). Lokal: `python scripts/bilder_zuordnen.py lektionen/dec3-u2-a --dry-run`.
 
 ## Audio-Link (Passwort)
