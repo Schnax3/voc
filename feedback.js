@@ -207,6 +207,28 @@ async function openFeedback(ctx = {}) {
   if (typeof dialog.showModal === 'function') { if (!dialog.open) dialog.showModal(); } else dialog.setAttribute('open', '');
   $('#fb-text').focus();
 }
+// Meldet ein KI-Bild als unpassend: legt automatisch ein Issue an (Direktversand über den Endpunkt, sonst vorausgefülltes GitHub-Formular).
+// Die KI-Issue-Automatik (scripts/ki_issue.py) liest die Zeile "Bildmeldung: ..." und ersetzt das Bild.
+async function reportImage({ table, file, german, french }) {
+  const cfg = await feedbackConfig(), repo = feedbackRepo(cfg);
+  const lesson = String(table).split('/').pop();
+  const clean = value => String(value || '').replace(/[\r\n;]+/g, ' ').trim().slice(0, 120);
+  const text = `Bild melden: Das Bild bei der Vokabel „${clean(german)}“ passt nicht und soll ersetzt werden.\n` +
+    `Bildmeldung: lektion=${clean(lesson)}; karte=${clean(german)}; datei=${clean(file)}\nFranzösisch: ${clean(french)}\nBitte ein neues, passendes Bild suchen.`;
+  const payload = feedbackPayload({ where: 'Lernkarte (Bild melden)', lessons: [lesson] }, 'vokabel', text);
+  if (!cfg.endpoint) {
+    if (!repo) throw new Error('kein Ziel konfiguriert');
+    window.open(`https://github.com/${repo}/issues/new?title=${encodeURIComponent(payload.title)}&body=${encodeURIComponent(payload.body.slice(0, 1800))}&labels=${encodeURIComponent(payload.labels.join(','))}`, '_blank', 'noopener');
+    return 'github';
+  }
+  if (!navigator.onLine) throw new Error('offline');
+  const response = await fetch(cfg.endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload), redirect: 'follow' });
+  let data;
+  try { data = JSON.parse(await response.text()); } catch { throw new Error(`Ungültige Serverantwort (HTTP ${response.status})`); }
+  if (!response.ok || data.ok === false) throw new Error(data.error || `Fehler ${response.status}`);
+  return 'sent';
+}
+
 document.getElementById('feedback-link')?.addEventListener('click', () => {
   const lessons = [...sel].map(titleOf);
   openFeedback({ where: subscreen ? 'Einstellungen oder Runde' : 'Startseite', lessons });
