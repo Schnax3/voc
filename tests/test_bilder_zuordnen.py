@@ -50,12 +50,12 @@ class BilderTests(unittest.TestCase):
         cards = [{"nr": 0, "vocabulary": "un voleur", "french": "", "german": "Dieb"}, {"nr": 1, "vocabulary": "content", "french": "", "german": "zufrieden"}]
         answer = {"karten": [{"nr": 0, "bildbar": True, "suche": ["thief", "burglar", "x"]}, {"nr": 1, "bildbar": False, "suche": ["happy"]},
                              {"nr": 7, "bildbar": True, "suche": ["x"]}, {"nr": 0, "bildbar": "ja", "suche": []}]}
-        self.assertEqual(bz.plan_cards(cards, lambda s, u: answer), {0: ["thief", "burglar"]})
+        self.assertEqual(bz.plan_cards(cards, lambda s, u: answer), {0: ["thief", "burglar", "x"]})
         self.assertEqual(bz.plan_cards(cards, lambda s, u: "kaputt"), {})
 
     def test_pick_validates_choice(self):
         entries = [{"nr": 0, "vocabulary": "", "german": "", "kandidaten": [{"titel": "a", "beschreibung": ""}, {"titel": "b", "beschreibung": ""}]}]
-        for choice, expect in ((1, {0: 1}), (2, {}), (-1, {}), (None, {}), (True, {}), ("0", {})):
+        for choice, expect in ((1, {0: [1]}), (2, {}), (-1, {}), (None, {}), (True, {}), ("0", {})):
             self.assertEqual(bz.pick_images(entries, lambda s, u, c=choice: {"karten": [{"nr": 0, "wahl": c}]}), expect, choice)
 
     def _lesson(self):
@@ -134,7 +134,7 @@ class BilderTests(unittest.TestCase):
         with tmp:
             bz.process(folder, dry_run=True, ask=ask, get=get, pause=0)
             cache = json.loads((folder / bz.CACHE_NAME).read_text(encoding="utf-8"))["karten"]
-            self.assertEqual(cache["Voilà un voleur.|Dieb"]["titel"], "File:Thief.jpg")
+            self.assertEqual(cache["Voilà un voleur.|Dieb"][0]["titel"], "File:Thief.jpg")
             self.assertIsNone(cache["Il est content.|zufrieden"], "nicht abbildbar wird auch gemerkt")
             self.assertEqual((len(asks), len(searches)), (2, 1))
             self.assertFalse((folder / "Dieb.jpg").exists())
@@ -274,3 +274,48 @@ class BilderTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TwoImagesTest(unittest.TestCase):
+    def test_pick_allows_up_to_two_distinct(self):
+        entries = [{"nr": 0, "vocabulary": "", "german": "", "kandidaten": [{"titel": "a", "beschreibung": ""}] * 3}]
+        pick = lambda wahl, wahl2: bz.pick_images(entries, lambda s, u: {"karten": [{"nr": 0, "wahl": wahl, "wahl2": wahl2}]})
+        self.assertEqual(pick(0, 2), {0: [0, 2]})
+        self.assertEqual(pick(1, 1), {0: [1]})
+        self.assertEqual(pick(0, 9), {0: [0]})
+        self.assertEqual(pick(None, 1), {})
+
+    def test_image_names_and_hits(self):
+        self.assertEqual(bz.image_names({"image": ["a.jpg", "b.png"]}), ["a.jpg", "b.png"])
+        self.assertEqual(bz.image_names({"image": "a.jpg"}), ["a.jpg"])
+        self.assertEqual(bz.image_names({"image": None}), [])
+        self.assertEqual(bz.as_hits({"titel": "x"}), [{"titel": "x"}])
+        self.assertEqual(bz.as_hits(None), [])
+
+
+class TwoImagesProcessTest(unittest.TestCase):
+    _lesson = BilderTests._lesson
+
+    def test_two_images_saved_as_list_and_replaced_together(self):
+        tmp, folder = self._lesson()
+
+        def ask(system, user):
+            if system == bz.PLAN_SYSTEM:
+                return {"karten": [{"nr": 0, "bildbar": True, "suche": ["thief"]}]}
+            return {"karten": [{"nr": 0, "wahl": 0, "wahl2": 1}]}
+
+        def get(url):
+            if "openverse" in url:
+                return EMPTY_OV
+            if "api.php" in url:
+                return commons(hit("File:Thief.jpg"), hit("File:Mask.jpg"))
+            return JPEG
+
+        with tmp:
+            bz.process(folder, only={"Voilà un voleur.|Dieb"}, ask=ask, get=get, pause=0)
+            data = json.loads((folder / "database-1.json").read_text(encoding="utf-8"))
+            self.assertEqual(data[0]["image"], ["Dieb.jpg", "Dieb 2.jpg"])
+            self.assertEqual(len(json.loads((folder / "bilder-lizenzen.json").read_text(encoding="utf-8"))), 2)
+            result = bz.change(folder, "Dieb", "entfernen", ask=ask, get=get, pause=0)
+            self.assertIsNone(result["fehler"])
+            self.assertFalse((folder / "Dieb.jpg").exists() or (folder / "Dieb 2.jpg").exists())

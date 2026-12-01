@@ -209,3 +209,5 @@ optional). Ist sie falsch, öffnet sich ein Fenster mit der richtigen Schreibwei
 ### Bild melden (Knopf in der App)
 
 Bei Bildern, die die KI ergänzt hat (Eintrag in `bilder-lizenzen.json` der Lektion), zeigt die Lernkarte unter dem Bild „⚑ Bild melden". Ein Klick (nach Bestätigung) legt automatisch ein Issue mit der Zeile `Bildmeldung: lektion=…; karte=…; datei=…` an. Die KI-Issue-Automatik erkennt es, sucht über `bilder_zuordnen.py --aendern` ein neues lizenzfreies Bild und öffnet einen Pull Request. Jede Meldung wird pro Gerät nur einmal gesendet.
+
+Pro Karte sind bis zu 2 Bilder möglich: Wenn ein Bild das Motiv nicht allein zeigt, darf die KI ein zweites ergänzen (Feld `image` wird dann eine Liste). Bei „Bild melden" oder einem KI-Issue werden beide Bilder zusammen ersetzt.
