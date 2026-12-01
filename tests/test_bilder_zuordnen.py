@@ -159,6 +159,70 @@ class BilderTests(unittest.TestCase):
         self.assertNotIn("Voilà un voleur.|Dieb", cache)
         self.assertIn("Netz weg", result["fehler"])
 
+    def test_find_cards(self):
+        self.assertEqual(bz.find_cards(CARDS, "dieb"), [0])
+        self.assertEqual(bz.find_cards(CARDS, "Un Chat"), [2])
+        self.assertEqual(bz.find_cards(CARDS, "zufried"), [1])
+        self.assertEqual(bz.find_cards(CARDS, "xyz"), [])
+        self.assertEqual(bz.find_cards(CARDS, ""), [])
+
+    def _with_image(self, folder):
+        cards = json.loads((folder / "database-1.json").read_text(encoding="utf-8"))
+        cards[0]["image"] = "Dieb.jpg"
+        (folder / "database-1.json").write_text(json.dumps(cards, ensure_ascii=False, indent=4) + "\n", encoding="utf-8")
+        (folder / "Dieb.jpg").write_bytes(b"alt")
+        (folder / "bilder-lizenzen.json").write_text(json.dumps({"Dieb.jpg": {"quelle": "https://commons.example/alt", "lizenz": "CC0"}}), encoding="utf-8")
+
+    def test_change_remove_keeps_card_without_image_for_good(self):
+        tmp, folder = self._lesson()
+        with tmp:
+            self._with_image(folder)
+            result = bz.change(folder, "Dieb", "entfernen")
+            self.assertIsNone(result["fehler"])
+            self.assertFalse((folder / "Dieb.jpg").exists())
+            self.assertIsNone(json.loads((folder / "database-1.json").read_text(encoding="utf-8"))[0]["image"])
+            self.assertEqual(json.loads((folder / "bilder-lizenzen.json").read_text(encoding="utf-8")), {})
+            cache, rejected = bz.load_cache(folder)
+            self.assertIn("Voilà un voleur.|Dieb", cache)
+            self.assertIsNone(cache["Voilà un voleur.|Dieb"])
+            self.assertEqual(rejected["Voilà un voleur.|Dieb"], ["https://commons.example/alt"])
+            # späterer Gesamtlauf sucht für diese Karte nichts mehr
+            seen = []
+            bz.process(folder, ask=lambda s, u: seen.append(json.loads(u)) or {"karten": []}, get=lambda u: b"", pause=0)
+            self.assertNotIn(0, [c["nr"] for s in seen for c in s["karten"]])
+
+    def test_change_replace_excludes_old_image_and_uses_hint(self):
+        tmp, folder = self._lesson()
+        prompts = []
+
+        def ask(system, user):
+            prompts.append((system, json.loads(user)))
+            if system == bz.PLAN_SYSTEM:
+                return {"karten": [{"nr": 0, "bildbar": True, "suche": ["masked burglar"]}]}
+            return {"karten": [{"nr": 0, "wahl": 0}]}
+
+        def get(url):
+            if "api.php" in url:
+                return commons(hit("File:Old.jpg", page="https://commons.example/alt"), hit("File:New.jpg", page="https://commons.example/neu"))
+            return b"N" * 5000
+
+        with tmp:
+            self._with_image(folder)
+            result = bz.change(folder, "Dieb", "ersetzen", "Mann mit Maske", ask=ask, get=get, pause=0)
+            data = json.loads((folder / "database-1.json").read_text(encoding="utf-8"))
+            licences = json.loads((folder / "bilder-lizenzen.json").read_text(encoding="utf-8"))
+        self.assertIsNone(result["fehler"])
+        self.assertEqual(prompts[0][1]["karten"][0]["wunsch"], "Mann mit Maske")
+        self.assertEqual([c["titel"] for c in prompts[1][1]["karten"][0]["kandidaten"]], ["File:New.jpg"], "altes Bild ist ausgeschlossen")
+        self.assertEqual(data[0]["image"], "Dieb.jpg")
+        self.assertEqual(licences["Dieb.jpg"]["quelle"], "https://commons.example/neu")
+
+    def test_change_errors(self):
+        tmp, folder = self._lesson()
+        with tmp:
+            self.assertIn("passt auf 0 Karten", bz.change(folder, "gibtesnicht", "entfernen")["fehler"])
+            self.assertIn("ungültig", bz.change(folder, "Dieb", "löschen")["fehler"])
+
     def test_limit_and_existing_images_skipped(self):
         tmp, folder = self._lesson()
         seen = []
