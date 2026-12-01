@@ -1,0 +1,20 @@
+{
+  "karten": {
+    "C'est vieux et cassé. Ça ne sert plus (⤄encore) à rien. Pour le pauvre Sisyphe, ça ne sert à rien de travailler: Après, la pierre 🪨 va redescendre↙.|zu nichts (mehr) nützen; es nützt zu nichts, etwas zu tun": null,
+    "Elle a fini de travailler – maintenant, elle peut rentrer à la maison. Infinitif: finir, je finis, nous finissons, elles finissent, P.C.: j'ai fini|beenden (im Sinne von abschließen)": null,
+    "Il a oublié de prendre son porte-monnaie avec lui.|vergessen, etwas zu tun": null,
+    "Il aide (infinitif: aider) ___ son copain à sortir du trou🕳️.|Er hilft seinem Freund, aus dem Loch herauszukommen.": [
+      {
+        "autor": "Théodore Ralli",
+        "beschreibung": "",
+        "datei": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/A_Helping_Hand.png/960px-A_Helping_Hand.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "lizenz": "Public domain",
+        "mime": "image/png",
+        "seite": "https://commons.wikimedia.org/wiki/File:A_Helping_Hand.png",
+        "titel": "File:A Helping Hand.png"
+      }
+    ],
+    "Je fais une pause, et puis je vais continuer à (ou: de) travailler.|mit etwas weitermachen": null,
+    "À cette discussion, les gens proposent (Infinitif: proposer) des idées différentes: «On peut faire comme ça…» – «Non, il faut faire comme ça…» Une femme propose au groupe de faire une fête.|vorschlagen": null
+  }
+}

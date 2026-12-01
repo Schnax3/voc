@@ -24,7 +24,7 @@
     "french": "Il donne un coup sur la table.",
     "german": "Schlag",
     "vocabulary": "un coup",
-    "image": null,
+    "image": "Schlag.jpg",
     "audio": null
   },
   {
@@ -38,7 +38,7 @@
     "french": "Dans un hôtel de luxe, il y a des suites (des appartements avec une pièce après l'autre)",
     "german": "Suite (Folge von Zimmern)",
     "vocabulary": "une suite",
-    "image": null,
+    "image": "Suite (Folge von Zimmern).jpg",
     "audio": null
   },
   {
@@ -52,21 +52,21 @@
     "french": "Le chien apporte (≈donne) le journal à son maître.",
     "german": "bringen",
     "vocabulary": "apporter",
-    "image": null,
+    "image": "bringen.jpg",
     "audio": null
   },
   {
     "french": "Je pense que tu es triste: Tu as l'air triste.",
     "german": "du wirkst traurig / du siehst traurig aus",
     "vocabulary": "as l'air",
-    "image": null,
+    "image": "du wirkst traurig - du siehst traurig aus.jpg",
     "audio": null
   },
   {
     "french": "Nous n'avons pas de cours de français le mercredi.",
     "german": "eine Unterrichtsstunde",
     "vocabulary": "cours",
-    "image": null,
+    "image": "eine Unterrichtsstunde.jpg",
     "audio": null
   },
   {
@@ -80,7 +80,7 @@
     "french": "Le réveil sonne (Inf: sonner)…",
     "german": "klingeln",
     "vocabulary": "sonner",
-    "image": null,
+    "image": "klingeln.jpg",
     "audio": null
   },
   {
