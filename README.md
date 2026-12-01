@@ -124,6 +124,7 @@ Audio und Bilder werden offline aus dem Speicher geliefert. Damit geänderte Dat
 
 1. **Einordnen:** Gemini schreibt eine kurze Zusammenfassung als Kommentar und setzt Labels (`bug`, `enhancement`, `vokabeln`, `vorschlag`).
 2. **Vorschlagen:** Bei kleinen, eindeutigen Wünschen schlägt Gemini Änderungen vor. Sie werden geprüft (nur erlaubte Dateien, höchstens 150 Zeilen, keine neuen externen Adressen, kein eval/Tracking), angewendet und mit den Unit- und Browser-Tests getestet.
+2b. **Bilder ändern:** Meldet ein Issue ein falsches, unpassendes, anstößiges oder fehlendes Bild (oder will jemand es weghaben), erkennt Gemini die Lektion und das Wort der Karte (nur Lektionen aus dem Repo, das Wort muss genau eine Karte treffen). Dann läuft `scripts/bilder_zuordnen.py --aendern WORT --aktion ersetzen|entfernen [--hinweis MOTIV]`: Das alte Bild wird gelöscht und gemerkt (kommt nie wieder), bei „ersetzen“ wird mit dem Wunsch aus dem Issue neu gesucht (nur gemeinfreie/CC0-Bilder von Wikimedia Commons), bei „entfernen“ bleibt die Karte dauerhaft ohne Bild. Danach laufen die Unit-Tests, und das Ergebnis geht wie unter 3. als Pull Request. Von Hand: `python scripts/bilder_zuordnen.py lektionen/dec3-u2-a --aendern Dieb --aktion ersetzen --hinweis "Mann mit Maske"`.
 3. **Pull Request:** Bei bestandenen Tests entsteht der Branch `ki/issue-N` und ein Pull Request **gegen `dev`** mit Label `ki-vorschlag`. Es wird nichts gemergt und nichts veröffentlicht. Du liest den Diff und mergst selbst.
 4. **Benachrichtigung:** Eine Push-Nachricht über [ntfy.sh](https://ntfy.sh) mit Zusammenfassung und Link, bei jedem Ausgang (auch bei Fehlern).
 
@@ -158,7 +159,9 @@ lizenzfreie Bilder. Gemini entscheidet, ob sich ein Begriff abbilden lässt (Kon
 Suchbegriffe und wählt aus den Treffern das passende Bild oder keins. Zugelassen sind **nur gemeinfreie Bilder und CC0** (keine Namensnennung nötig),
 nur JPEG/PNG, mindestens 300 px. Das Bild (640 px breit) kommt in den Lektionsordner, Titel, Urheber, Lizenz und Quelle stehen in
 `<Ordner>/bilder-lizenzen.json`. Nur manuell starten (Actions → Bilder ergänzen (KI) → Run workflow), zuerst mit „trocken = true“; dann steht
-in der Zusammenfassung des Laufs, welches Bild zu welcher Karte käme. Ohne Gemini-Auswahl und Quelle wird nichts gespeichert. Nachträglich
+in der Zusammenfassung des Laufs, welches Bild zu welcher Karte käme. Die Vorschläge werden in `<Ordner>/bilder-vorschlaege.json` gemerkt
+(auch „kein Bild passt“): ein zweiter Lauf mit „trocken = false“ lädt nur die gemerkten Bilder herunter und sucht nichts neu. Ein unpassender
+Vorschlag wird vorher aus der Datei gelöscht; „neu = true“ sucht alles neu. Ohne Gemini-Auswahl und Quelle wird nichts gespeichert. Nachträglich
 ergänzte Bilder und Audios überstehen den Vokabel-Import (`carry_assets` in `scripts/import_vocabulary.py`). Lokal: `python scripts/bilder_zuordnen.py lektionen/dec3-u2-a --dry-run`.
 
 ## Audio-Link (Passwort)

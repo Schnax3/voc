@@ -73,8 +73,13 @@ jobs:
         if: steps.triage.outputs.apply == 'true'
         run: python scripts/ki_issue.py apply
 
+      - name: Bild ändern (Wikimedia Commons)
+        id: bild
+        if: steps.triage.outputs.bild == 'true'
+        run: python scripts/ki_issue.py bild
+
       - name: Pull Request gegen dev anlegen
-        if: steps.apply.outputs.publish == 'true'
+        if: steps.apply.outputs.publish == 'true' || steps.bild.outputs.publish == 'true'
         run: python scripts/ki_issue.py publish
 
       - name: Benachrichtigung senden

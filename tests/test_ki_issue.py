@@ -18,6 +18,29 @@ class ParseTest(unittest.TestCase):
         self.assertNotIn("@x", ki.clean_text("hallo @x", 50))
 
 
+class ImageRequestTest(unittest.TestCase):
+    LESSONS = ["dec3-u2-a", "dec2-u7a"]
+
+    def test_valid_request_makes_triage_not_a_code_change(self):
+        plan = ki.normalize_triage({"art": "fehler", "aufwand": "klein", "umsetzbar": True, "dateien": ["app.js"],
+                                    "bild": {"lektion": "dec3-u2-a", "stichwort": "Dieb", "aktion": "ERSETZEN", "hinweis": "ein Mann mit Maske"}}, self.LESSONS)
+        self.assertEqual(plan["bild"], {"lektion": "dec3-u2-a", "stichwort": "Dieb", "aktion": "ersetzen", "hinweis": "ein Mann mit Maske"})
+        self.assertFalse(plan["umsetzbar"], "Bildwunsch ist keine Code-Änderung")
+
+    def test_invalid_requests_are_dropped(self):
+        for bad in ({"lektion": "../../etc", "stichwort": "x", "aktion": "ersetzen"}, {"lektion": "dec3-u2-a", "stichwort": "", "aktion": "ersetzen"},
+                    {"lektion": "dec3-u2-a", "stichwort": "x", "aktion": "löschen"}, "text", None, {"stichwort": "x", "aktion": "entfernen"}):
+            self.assertIsNone(ki.normalize_image_request(bad, self.LESSONS), bad)
+        self.assertIsNone(ki.normalize_image_request({"lektion": "dec3-u2-a", "stichwort": "x", "aktion": "entfernen"}, None))
+
+    def test_mentions_in_hint_are_defused(self):
+        request = ki.normalize_image_request({"lektion": "dec2-u7a", "stichwort": "a", "aktion": "ersetzen", "hinweis": "@max bitte"}, self.LESSONS)
+        self.assertNotIn("@max", request["hinweis"])
+
+    def test_lesson_folders_exist_in_repo(self):
+        self.assertIn("dec3-u2-a", ki.lesson_folders())
+
+
 class TriageTest(unittest.TestCase):
     def test_unknown_values_are_normalized(self):
         plan = ki.normalize_triage({"art": "unsinn", "aufwand": "riesig", "umsetzbar": True, "dateien": ["app.js", "evil.js", ".github/workflows/x.yml"]})

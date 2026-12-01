@@ -45,14 +45,14 @@
     "french": "Ils‿ont terminé l'université: Ils l'ont finie avec un diplôme. Infinitif: terminer qc.",
     "german": "etw. erfolgreich beenden; auch: etw. fertigstellen",
     "vocabulary": "terminer",
-    "image": null,
+    "image": "etw. erfolgreich beenden; auch etw. fertigstellen.jpg",
     "audio": null
   },
   {
     "french": "En ville, il y a des rues. À la campagne, il y a des routes (une route).",
     "german": "Landstraße",
     "vocabulary": "une route",
-    "image": null,
+    "image": "Landstraße.jpg",
     "audio": null
   },
   {
@@ -66,14 +66,14 @@
     "french": "C'est‿une épaule / Ce sont deux‿épaules.",
     "german": "Schulter",
     "vocabulary": "une épaule",
-    "image": null,
+    "image": "Schulter.png",
     "audio": null
   },
   {
     "french": "Il pense que Maman aime son petit frère plus que lui. Donc, il est jaloux (f: jalouse) de son petit frère.",
     "german": "eifersuchtig; auch: neidisch auf jmdn.",
     "vocabulary": "jaloux de",
-    "image": null,
+    "image": "eifersuchtig; auch neidisch auf jmdn.jpg",
     "audio": null
   },
   {
@@ -108,7 +108,7 @@
     "french": "Voici la Côte d'Ivoire. C'est un pays d'Afrique. On fait de l'ivoire des dents des‿éléphants.",
     "german": "Elfenbeinküste",
     "vocabulary": "Côte d'Ivoire l'ivoire",
-    "image": null,
+    "image": "Elfenbeinküste.png",
     "audio": null
   },
   {
@@ -129,7 +129,7 @@
     "french": "C'est‿un sourire. La personne sourit (Infinitif: sourire), je souris, nous sourions, elles sourient, P.C.: elle a souri",
     "german": "Lächeln",
     "vocabulary": "un sourire",
-    "image": null,
+    "image": "Lächeln.jpg",
     "audio": null
   },
   {
@@ -143,7 +143,7 @@
     "french": "Une statuette, c'est une petite statue.",
     "german": "Figur, Statuette",
     "vocabulary": "une statuette",
-    "image": null,
+    "image": "Figur, Statuette.jpg",
     "audio": null
   },
   {
@@ -157,14 +157,14 @@
     "french": "Une main touche (Inf: toucher) l'autre.",
     "german": "berühren; auch: jdn./etw. anfassen",
     "vocabulary": "toucher",
-    "image": null,
+    "image": "berühren; auch jdn.-etw. anfassen.jpg",
     "audio": null
   },
   {
     "french": "C'est un visage avec une larme.",
     "german": "Träne",
     "vocabulary": "une larme",
-    "image": null,
+    "image": "Träne.jpg",
     "audio": null
   },
   {
@@ -213,7 +213,7 @@
     "french": "Voilà l'Afrique sur la carte.",
     "german": "Afrika",
     "vocabulary": "l'Afrique",
-    "image": null,
+    "image": "Afrika.jpg",
     "audio": null
   },
   {
@@ -227,7 +227,7 @@
     "french": "Il fait beau ce week-end. Pour profiter du beau temps, on va aller à la mer.",
     "german": "etw. nutzen / genießen",
     "vocabulary": "profiter du",
-    "image": null,
+    "image": "etw. nutzen - genießen.jpg",
     "audio": null
   }
 ]
