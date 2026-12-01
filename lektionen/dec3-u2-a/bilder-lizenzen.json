@@ -5,6 +5,20 @@
     "quelle": "https://commons.wikimedia.org/wiki/File:Africa_(satellite_image).jpg",
     "titel": "File:Africa (satellite image).jpg"
   },
+  "Dieb.jpg": {
+    "autor": "Unknown author Unknown author",
+    "herkunft": "Wikimedia Commons",
+    "lizenz": "Public domain",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Burglar.jpg",
+    "titel": "File:Burglar.jpg"
+  },
+  "Elfenbeinküste 2.png": {
+    "autor": "US Department of State",
+    "herkunft": "Wikimedia Commons",
+    "lizenz": "Public domain",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Ivory_Coast-Liberia_border.png",
+    "titel": "File:Ivory Coast-Liberia border.png"
+  },
   "Elfenbeinküste.png": {
     "autor": "ERCC - Emergency Response Coordination Centre",
     "lizenz": "Public domain",
@@ -41,17 +55,38 @@
     "quelle": "https://commons.wikimedia.org/wiki/File:Tear_Drop_Poikilocytes.jpg",
     "titel": "File:Tear Drop Poikilocytes.jpg"
   },
+  "afrikanisch.jpg": {
+    "autor": "Pete Tillman",
+    "herkunft": "Openverse (flickr)",
+    "lizenz": "CC0",
+    "quelle": "https://www.flickr.com/photos/29050464@N06/52216753769",
+    "titel": "Queen Mother Ivory Mask - Iyoba, mid 16th century"
+  },
   "berühren; auch jdn.-etw. anfassen.jpg": {
     "autor": "Andy Li",
     "lizenz": "CC0",
     "quelle": "https://commons.wikimedia.org/wiki/File:Little_Amal_touching_people%27s_hands.jpg",
     "titel": "File:Little Amal touching people's hands.jpg"
   },
+  "eifersuchtig; auch neidisch auf jmdn 2.jpg": {
+    "autor": "Edvard Munch",
+    "herkunft": "Wikimedia Commons",
+    "lizenz": "Public domain",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Jealousy_(1895).jpg",
+    "titel": "File:Edvard Munch - Jealousy (1895).jpg"
+  },
   "eifersuchtig; auch neidisch auf jmdn.jpg": {
     "autor": "Edvard Munch",
     "lizenz": "Public domain",
     "quelle": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Jealousy_(1895).jpg",
     "titel": "File:Edvard Munch - Jealousy (1895).jpg"
+  },
+  "ermutigen.jpg": {
+    "autor": "Unknown author Unknown author or not provided",
+    "herkunft": "Wikimedia Commons",
+    "lizenz": "Public domain",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Basketball_team_gets_pointers_from_the_coach_-_NARA_-_285478.jpg",
+    "titel": "File:Basketball team gets pointers from the coach - NARA - 285478.jpg"
   },
   "etw. erfolgreich beenden; auch etw. fertigstellen.jpg": {
     "autor": "John Marino",
@@ -64,6 +99,27 @@
     "lizenz": "CC0",
     "quelle": "https://commons.wikimedia.org/wiki/File:Butterfly_enjoying_with_nature.jpg",
     "titel": "File:Butterfly enjoying with nature.jpg"
+  },
+  "mitbringen.jpg": {
+    "autor": "sandro349",
+    "herkunft": "Openverse (flickr)",
+    "lizenz": "Public domain",
+    "quelle": "https://www.flickr.com/photos/186236561@N02/51814379781",
+    "titel": "souvenir"
+  },
+  "stehlen.jpg": {
+    "autor": "Unknown photographer",
+    "herkunft": "Wikimedia Commons",
+    "lizenz": "Public domain",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Theft_horse.jpg",
+    "titel": "File:Theft horse.jpg"
+  },
+  "verschwinden.jpg": {
+    "autor": "Whythealgarve",
+    "herkunft": "Wikimedia Commons",
+    "lizenz": "CC0",
+    "quelle": "https://commons.wikimedia.org/wiki/File:Florence_-_Vespa_Vanishing_Point.jpg",
+    "titel": "File:Florence - Vespa Vanishing Point.jpg"
   },
   "wütend; auch zornig.png": {
     "autor": "QwertyTheAsdfgh",

@@ -3,7 +3,7 @@
     "french": "Voilà un voleur (f: une voleuse).",
     "german": "Dieb",
     "vocabulary": "un voleur",
-    "image": null,
+    "image": "Dieb.jpg",
     "audio": null
   },
   {
@@ -73,7 +73,7 @@
     "french": "Il pense que Maman aime son petit frère plus que lui. Donc, il est jaloux (f: jalouse) de son petit frère.",
     "german": "eifersuchtig; auch: neidisch auf jmdn.",
     "vocabulary": "jaloux de",
-    "image": null,
+    "image": "eifersuchtig; auch neidisch auf jmdn 2.jpg",
     "audio": null
   },
   {
@@ -101,14 +101,14 @@
     "french": "Voilà un masque africain (←d'Afrique).",
     "german": "afrikanisch",
     "vocabulary": "africain",
-    "image": null,
+    "image": "afrikanisch.jpg",
     "audio": null
   },
   {
     "french": "Voici la Côte d'Ivoire. C'est un pays d'Afrique. On fait de l'ivoire des dents des‿éléphants.",
     "german": "Elfenbeinküste",
     "vocabulary": "Côte d'Ivoire l'ivoire",
-    "image": null,
+    "image": "Elfenbeinküste 2.png",
     "audio": null
   },
   {
@@ -122,7 +122,7 @@
     "french": "L'entraîneuse encourage (Inf: encourager qn.) son équipe: «Vous‿allez gagner!»",
     "german": "ermutigen",
     "vocabulary": "encourager qn.",
-    "image": null,
+    "image": "ermutigen.jpg",
     "audio": null
   },
   {
@@ -150,7 +150,7 @@
     "french": "Le magicien avait un lapin dans son chapeau. Puis, il a fait sa magie, et le lapin a disparu: Il n'était plus là. (Inf: disparaître, je disparais, nous disparaissons, ils disparaissent)",
     "german": "verschwinden",
     "vocabulary": "disparaître",
-    "image": null,
+    "image": "verschwinden.jpg",
     "audio": null
   },
   {
@@ -178,7 +178,7 @@
     "french": "L'homme vole (Inf: voler) le portefeuille de la dame.",
     "german": "stehlen",
     "vocabulary": "voler",
-    "image": null,
+    "image": "stehlen.jpg",
     "audio": null
   },
   {
@@ -199,7 +199,7 @@
     "french": "Regarde, je t'ai rapporté (Inf: rapporter qc.) un cadeau de mon voyage.",
     "german": "mitbringen",
     "vocabulary": "rapporter qc.",
-    "image": null,
+    "image": "mitbringen.jpg",
     "audio": null
   },
   {
