@@ -1,14 +1,16 @@
 {
   "karten": {
-    "C'est le principal / la principale.|Schulleiter/in": {
-      "autor": "C. H. Gallup &amp; Co.",
-      "beschreibung": "Dr. Frank Sumner Capen, American educator and the second principal of the New Paltz Normal School.",
-      "datei": "https://upload.wikimedia.org/wikipedia/commons/2/21/Frank_S._Capen.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-      "lizenz": "Public domain",
-      "mime": "image/png",
-      "seite": "https://commons.wikimedia.org/wiki/File:Frank_S._Capen.png",
-      "titel": "File:Frank S. Capen.png"
-    },
+    "C'est le principal / la principale.|Schulleiter/in": [
+      {
+        "autor": "C. H. Gallup &amp; Co.",
+        "beschreibung": "Dr. Frank Sumner Capen, American educator and the second principal of the New Paltz Normal School.",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/2/21/Frank_S._Capen.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "lizenz": "Public domain",
+        "mime": "image/png",
+        "seite": "https://commons.wikimedia.org/wiki/File:Frank_S._Capen.png",
+        "titel": "File:Frank S. Capen.png"
+      }
+    ],
     "C'est‿un système compliqué.|System": null,
     "En France, pour réussir un test, il faut avoir la note 10 (le maximum est 20). C'est «la moyenne».|Durchschnitts-Note": null,
     "Il fouille dans ses‿affaires (Inf: fouiller).|wühlen; auch: etw. durchsuchen; in etw. herumkramen (ugs.)": null,
