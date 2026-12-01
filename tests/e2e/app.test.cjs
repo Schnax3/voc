@@ -1081,6 +1081,33 @@ test('Audio-Link auf der Startseite: nur mit Passwort sichtbar, nur wenn geheim.
   await context.close();
 });
 
+test('Bild melden: Knopf nur bei KI-Bildern, legt automatisch ein Issue mit Lektion, Wort und Datei an', async ({ browser, base }) => {
+  const data = readJson('lektionen/dec3-u1b3-verben/database-5.json');
+  const credits = Object.fromEntries(data.flatMap(c => [].concat(c.image || [])).filter(Boolean).map(f => [f, { titel: 'x', autor: 'y', lizenz: 'CC0', quelle: 'z' }]));
+  const { context, page } = await openApp(browser, base, { seed: { 'vk:sel': ['lektionen/dec3-u1b3-verben'], 'vk:opt': { dir: 'de', all: true, img: true, conjPres: false, conjPc: false } }, waitRows: false });
+  await context.route('**/lektionen/dec3-u1b3-verben/bilder-lizenzen.json', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify(credits) }));
+  await context.route('**/feedback-config.json', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ endpoint: 'https://hook.test/x' }) }));
+  const posts = [];
+  await context.route('https://hook.test/**', route => { posts.push(JSON.parse(route.request().postData())); return route.fulfill({ contentType: 'application/json', body: '{"ok":true}' }); });
+  await page.reload(); await page.waitForSelector('.row');
+  await page.click('#go');
+  // weiter, bis eine Karte mit Bild kommt
+  for (let i = 0; i < data.length && !(await page.locator('.img-report').count()); i++) {
+    await page.waitForTimeout(200);
+    if (await page.locator('.img-report').count()) break;
+    await page.click('#flip'); await page.click('#yes');
+  }
+  await page.waitForSelector('.img-report', { timeout: 5000 });
+  page.on('dialog', d => d.accept());
+  await page.click('.img-report');
+  await page.waitForFunction(() => /gemeldet/.test(document.querySelector('.img-report')?.textContent || ''));
+  assert.equal(posts.length, 1);
+  assert.match(posts[0].body, /Bildmeldung: lektion=dec3-u1b3-verben; karte=.+; datei=.+\.jpg/i);
+  assert.match(posts[0].title, /Bild melden/);
+  assert.ok(await page.isDisabled('.img-report'));
+  await context.close();
+});
+
 (async () => {
   const server = await startServer();
   const browser = await chromium.launch();

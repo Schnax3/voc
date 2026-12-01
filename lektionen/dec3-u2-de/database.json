@@ -10,14 +10,14 @@
     "french": "Ils lisent un livre de jeunesse (pour les jeunes).",
     "german": "Jugendbuch",
     "vocabulary": "un livre de jeunesse",
-    "image": null,
+    "image": "Jugendbuch.jpg",
     "audio": null
   },
   {
     "french": "C'est‿un‿objet (=une chose) bizarre.",
     "german": "Objekt, Gegenstand",
     "vocabulary": "un objet",
-    "image": null,
+    "image": "Objekt, Gegenstand.jpg",
     "audio": null
   },
   {
@@ -31,42 +31,42 @@
     "french": "Il y a un cheveu dans la soupe!",
     "german": "Haar in der Suppe",
     "vocabulary": "un cheveu",
-    "image": null,
+    "image": "Haar in der Suppe.jpg",
     "audio": null
   },
   {
     "french": "Ils/Elles‿ont les cheveux longs / les cheveux courts / les cheveux blonds",
     "german": "sie haben lange / kurze / blonde Haare - achte auf den Artikel!",
     "vocabulary": "les cheveux",
-    "image": null,
+    "image": "sie haben lange - kurze - blonde Haare - achte auf den Artik.jpg",
     "audio": null
   },
   {
     "french": "Elle a les‿yeux bleus.",
     "german": "blaue Augen - achte auf den Artikel!",
     "vocabulary": "les yeux",
-    "image": null,
+    "image": "blaue Augen - achte auf den Artikel!.jpg",
     "audio": null
   },
   {
     "french": "Elle a une coiffure bizarre.",
     "german": "Frisur",
     "vocabulary": "une coiffure",
-    "image": null,
+    "image": "Frisur.jpg",
     "audio": null
   },
   {
     "french": "Les autres dans la classe ne l'acceptent pas (accepter qn.).",
     "german": "akzeptieren",
     "vocabulary": "accepter qn.",
-    "image": null,
+    "image": "akzeptieren.jpg",
     "audio": null
   },
   {
     "french": "Voilà la couverture d'un livre.",
     "german": "Buch-Umschlag",
     "vocabulary": "la couverture",
-    "image": null,
+    "image": "Buch-Umschlag.jpg",
     "audio": null
   }
 ]

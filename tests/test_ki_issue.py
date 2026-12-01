@@ -107,3 +107,9 @@ class NotificationTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReportButtonTriagePromptTest(unittest.TestCase):
+    def test_prompt_knows_the_report_button_format(self):
+        self.assertIn("Bildmeldung: lektion=", ki.SYSTEM_TRIAGE)
+        self.assertIn("Bild melden:", ki.SYSTEM_TRIAGE)

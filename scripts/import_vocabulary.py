@@ -307,9 +307,10 @@ def carry_assets(
         previous = old.get((record.get("french"), record.get("german")))
         if previous:
             for key in ("image", "audio"):
-                name = previous.get(key)
-                if not record.get(key) and isinstance(name, str) and name and (directory / name).is_file():
-                    record[key] = name
+                value = previous.get(key)
+                names = [n for n in (value if isinstance(value, list) else [value]) if isinstance(n, str) and n and (directory / n).is_file()]
+                if not record.get(key) and names:
+                    record[key] = names[0] if len(names) == 1 else names
         result.append(record)
     return result
 

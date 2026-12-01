@@ -41,6 +41,9 @@ const rel = p => p.split('/').map(enc).join('/');
 const fileUrl = p => onPages ? rel(p) : `https://raw.githubusercontent.com/${R.owner}/${R.repo}/${REF}/${rel(p)}`;
 const dataUrl = t => fileUrl(`${t.dir}/${t.file}`);
 const imageUrl = (table, path) => /^(?:data:|https?:|blob:)/i.test(path) ? path : fileUrl(`${table}/${path}`);
+// Bilder, die die KI ergänzt hat, stehen mit Lizenz in <Lektion>/bilder-lizenzen.json; nur dort gibt es den Melden-Knopf
+const imageCredits = {};
+const loadCredits = table => imageCredits[table] ||= fetch(fileUrl(`${table}/bilder-lizenzen.json`)).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
 const audioUrl = (table, path) => /^(?:data:|https?:|blob:)/i.test(path) ? path : fileUrl(path.includes('/') ? path : `${table}/${path}`);
 let au, audioPath; // aktuell spielende Audiodatei
 // Sprachausgabe des Browsers als Ersatz, wenn eine Karte keine Audiodatei hat
@@ -761,7 +764,7 @@ function learn(q, isReview = false) {
     const { c, dir } = q[0], front = dir === 'fr' ? c.fr : c.de, back = dir === 'fr' ? c.de : c.fr;
     const checks = Boolean(opt.retype) && dir === 'de', typedField = opt.typing || checks;
     const spk = hasSound(c) ? '<button class="spk" title="' + spkTitle() + '" aria-label="Anhören">🔊</button>' : '';
-    const imgs = opt.img && c.img.length ? `<div class="imgs">${c.img.map(s => `<img src="${esc(imageUrl(c.table, s))}" alt="" decoding="async" fetchpriority="high" onerror="this.remove()">`).join('')}</div>` : '';
+    const imgs = opt.img && c.img.length ? `<div class="imgs">${c.img.map(s => `<img data-file="${esc(s)}" src="${esc(imageUrl(c.table, s))}" alt="" decoding="async" fetchpriority="high" onerror="this.remove()">`).join('')}</div>` : '';
     app.innerHTML = `${topHtml(c)}
     <div class="card" id="card"><span class="mut">${esc(titleOf(c.table))}</span>${imgs}<div class="q">${esc(front)}${dir === 'fr' ? spk : ''}</div>
       ${typedField ? `<label class="answer-field">Deine Antwort (${checks ? 'wird geprüft' : 'wird nicht automatisch geprüft'})
@@ -770,6 +773,27 @@ function learn(q, isReview = false) {
       ${shown ? `<hr><div class="a">${esc(back)}${dir === 'fr' ? '' : spk}</div>${c.example ? `<div class="example">${esc(c.example)}</div>` : ''}` : ''}</div>
     ${buttonsHtml('Antwort zeigen')}
     ${cheat ? `<div class="cheat">${esc(back)}</div>` : ''}`;
+    if (opt.img && c.img.length && typeof reportImage === 'function') loadCredits(c.table).then(map => {
+      const wrap = app.querySelector('.imgs');
+      if (!wrap || !q.length || q[0].c !== c || app.querySelector('.img-report')) return;
+      const file = c.img.find(s => map && map[s]);
+      if (!file) return;
+      const key = `${c.table}/${file}`, done = () => Boolean((LS.get('vk:imgreports', {}) || {})[key]);
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'img-report linklike';
+      const label = () => { button.textContent = done() ? '✓ Bild gemeldet, danke!' : '⚑ Bild melden'; button.disabled = done(); };
+      label();
+      button.onclick = async () => {
+        if (!confirm('Passt das Bild nicht? Es wird automatisch ein Issue angelegt, und die KI sucht ein neues Bild.')) return;
+        button.disabled = true; button.textContent = 'Sende …';
+        try {
+          await reportImage({ table: c.table, file, german: c.de, french: c.fr });
+          LS.set('vk:imgreports', { ...(LS.get('vk:imgreports', {}) || {}), [key]: true });
+        } catch (e) { button.textContent = `Senden fehlgeschlagen (${e.message})`; setTimeout(label, 4000); return; }
+        label();
+      };
+      wrap.after(button);
+    });
     const currentImage = app.querySelector('.imgs img');
     if (currentImage && !currentImage.complete) {
       currentImage.addEventListener('load', preloadNextImages, { once: true });

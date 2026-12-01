@@ -155,7 +155,7 @@ Benötigt das Secret `GEMINI_API_KEY` (wie die KI-Issues); ohne Schlüssel gibt 
 ## Bilder automatisch ergänzen (Gemini + Wikimedia Commons)
 
 Die Action **Bilder ergänzen (KI)** (`.github/workflows/bilder-zuordnen.yml`, Skript `scripts/bilder_zuordnen.py`) sucht für Karten ohne Bild
-lizenzfreie Bilder. Gemini entscheidet, ob sich ein Begriff abbilden lässt (Konkretes ja, Abstraktes und Grammatik nein), nennt englische
+lizenzfreie Bilder (Wikimedia Commons und Openverse). Gemini entscheidet, ob sich ein Begriff abbilden lässt (Konkretes ja, Abstraktes und Grammatik nein), nennt englische
 Suchbegriffe und wählt aus den Treffern das passende Bild oder keins. Zugelassen sind **nur gemeinfreie Bilder und CC0** (keine Namensnennung nötig),
 nur JPEG/PNG, mindestens 300 px. Das Bild (640 px breit) kommt in den Lektionsordner, Titel, Urheber, Lizenz und Quelle stehen in
 `<Ordner>/bilder-lizenzen.json`. Nur manuell starten (Actions → Bilder ergänzen (KI) → Run workflow), zuerst mit „trocken = true“; dann steht
@@ -205,3 +205,9 @@ Unter Einstellungen → Lernen gibt es „Falsch getippt: Vokabel wiederholen, b
 wird die eingetippte Antwort beim Aufdecken geprüft (Groß-/Kleinschreibung egal; „+ Inf.“, „qn.“/„qc.“, Klammern und bei „/“ jede Variante sind
 optional). Ist sie falsch, öffnet sich ein Fenster mit der richtigen Schreibweise, das erst zugeht, wenn man die Vokabel einmal richtig geschrieben hat
 (oder „Überspringen“ wählt). Danach bewertet man die Karte wie gewohnt. Bei Karten mit Französisch vorn (deutsche Antwort) wird nichts geprüft.
+
+### Bild melden (Knopf in der App)
+
+Bei Bildern, die die KI ergänzt hat (Eintrag in `bilder-lizenzen.json` der Lektion), zeigt die Lernkarte unter dem Bild „⚑ Bild melden". Ein Klick (nach Bestätigung) legt automatisch ein Issue mit der Zeile `Bildmeldung: lektion=…; karte=…; datei=…` an. Die KI-Issue-Automatik erkennt es, sucht über `bilder_zuordnen.py --aendern` ein neues lizenzfreies Bild und öffnet einen Pull Request. Jede Meldung wird pro Gerät nur einmal gesendet.
+
+Pro Karte sind bis zu 2 Bilder möglich: Wenn ein Bild das Motiv nicht allein zeigt, darf die KI ein zweites ergänzen (Feld `image` wird dann eine Liste). Bei „Bild melden" oder einem KI-Issue werden beide Bilder zusammen ersetzt.

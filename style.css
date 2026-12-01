@@ -213,3 +213,6 @@ details.rules.compact{margin-top:12px}
 .overview-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;text-align:left}
 .overview-row>div:last-child{color:var(--mut)}
 @media(max-width:560px){.overview-row{grid-template-columns:1fr;gap:4px}}
+
+.img-report{display:block;margin:6px auto 0;font-size:.8rem;opacity:.85}
+.img-report:disabled{opacity:.6;text-decoration:none}

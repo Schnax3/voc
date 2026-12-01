@@ -1,0 +1,9 @@
+{
+  "karten": {
+    "Il mange beaucoup ⤄ Il ne mange rien.|nichts": null,
+    "Il travaille encore ⤄ Il ne travaille plus.|nicht mehr": null,
+    "Le bus est déjà là ⤄ Le bus n'est pas encore là.|schon ⤄ noch nicht.": null,
+    "Le bus est encore là ⤄ Le bus n'est plus là.|noch ⤄ nicht mehr": null,
+    "🐜: Ils travaillent toujours (24/7). ⤄ 🦥: Il ne travaille jamais.|immer ⤄ nie": null
+  }
+}

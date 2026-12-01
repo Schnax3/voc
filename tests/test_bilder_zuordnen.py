@@ -12,6 +12,10 @@ CARDS = [
 ]
 
 
+JPEG = b"\xff\xd8\xff" + b"J" * 5000
+EMPTY_OV = json.dumps({"results": []}).encode()
+
+
 def hit(title, licence="Public domain", mime="image/jpeg", page=None, w=800, h=600):
     return {"pageid": 1, "title": title, "index": 1, "imageinfo": [{
         "thumburl": "https://upload.example/" + title.replace(" ", "_"), "descriptionurl": page or "https://commons.example/" + title,
@@ -46,12 +50,12 @@ class BilderTests(unittest.TestCase):
         cards = [{"nr": 0, "vocabulary": "un voleur", "french": "", "german": "Dieb"}, {"nr": 1, "vocabulary": "content", "french": "", "german": "zufrieden"}]
         answer = {"karten": [{"nr": 0, "bildbar": True, "suche": ["thief", "burglar", "x"]}, {"nr": 1, "bildbar": False, "suche": ["happy"]},
                              {"nr": 7, "bildbar": True, "suche": ["x"]}, {"nr": 0, "bildbar": "ja", "suche": []}]}
-        self.assertEqual(bz.plan_cards(cards, lambda s, u: answer), {0: ["thief", "burglar"]})
+        self.assertEqual(bz.plan_cards(cards, lambda s, u: answer), {0: ["thief", "burglar", "x"]})
         self.assertEqual(bz.plan_cards(cards, lambda s, u: "kaputt"), {})
 
     def test_pick_validates_choice(self):
         entries = [{"nr": 0, "vocabulary": "", "german": "", "kandidaten": [{"titel": "a", "beschreibung": ""}, {"titel": "b", "beschreibung": ""}]}]
-        for choice, expect in ((1, {0: 1}), (2, {}), (-1, {}), (None, {}), (True, {}), ("0", {})):
+        for choice, expect in ((1, {0: [1]}), (2, {}), (-1, {}), (None, {}), (True, {}), ("0", {})):
             self.assertEqual(bz.pick_images(entries, lambda s, u, c=choice: {"karten": [{"nr": 0, "wahl": c}]}), expect, choice)
 
     def _lesson(self):
@@ -72,7 +76,9 @@ class BilderTests(unittest.TestCase):
             return {"karten": [{"nr": 0, "wahl": 0}]}
 
         def get(url):
-            return commons(hit("File:Thief.jpg", page="https://commons.example/Thief")) if "api.php" in url else b"J" * 5000
+            if "openverse" in url:
+                return EMPTY_OV
+            return commons(hit("File:Thief.jpg", page="https://commons.example/Thief")) if "api.php" in url else JPEG
 
         with tmp:
             result = bz.process(folder, ask=ask, get=get, pause=0)
@@ -89,13 +95,13 @@ class BilderTests(unittest.TestCase):
     def test_dry_run_and_failures_write_nothing(self):
         tmp, folder = self._lesson()
         ask = lambda s, u: ({"karten": [{"nr": 0, "bildbar": True, "suche": ["thief"]}]} if s == bz.PLAN_SYSTEM else {"karten": [{"nr": 0, "wahl": 0}]})
-        get = lambda url: commons(hit("File:T.jpg")) if "api.php" in url else b"J" * 5000
+        get = lambda url: EMPTY_OV if "openverse" in url else (commons(hit("File:T.jpg")) if "api.php" in url else JPEG)
         with tmp:
             dry = bz.process(folder, dry_run=True, ask=ask, get=get, pause=0)
             self.assertFalse((folder / "Dieb.jpg").exists())
             self.assertFalse((folder / "bilder-lizenzen.json").exists())
             self.assertIn("Dieb", dry["ergaenzt"])
-            tiny = bz.process(folder, ask=ask, get=lambda url: commons(hit("File:T.jpg")) if "api.php" in url else b"x", pause=0)
+            tiny = bz.process(folder, ask=ask, get=lambda url: EMPTY_OV if "openverse" in url else (commons(hit("File:T.jpg")) if "api.php" in url else b"x"), pause=0)
             self.assertEqual(tiny["ergaenzt"], {})
             self.assertIsNone(json.loads((folder / "database-1.json").read_text(encoding="utf-8"))[0]["image"])
 
@@ -118,15 +124,17 @@ class BilderTests(unittest.TestCase):
         searches = []
 
         def get(url):
+            if "openverse" in url:
+                return EMPTY_OV
             if "api.php" in url:
                 searches.append(url)
                 return commons(hit("File:Thief.jpg"))
-            return b"J" * 5000
+            return JPEG
 
         with tmp:
             bz.process(folder, dry_run=True, ask=ask, get=get, pause=0)
             cache = json.loads((folder / bz.CACHE_NAME).read_text(encoding="utf-8"))["karten"]
-            self.assertEqual(cache["Voilà un voleur.|Dieb"]["titel"], "File:Thief.jpg")
+            self.assertEqual(cache["Voilà un voleur.|Dieb"][0]["titel"], "File:Thief.jpg")
             self.assertIsNone(cache["Il est content.|zufrieden"], "nicht abbildbar wird auch gemerkt")
             self.assertEqual((len(asks), len(searches)), (2, 1))
             self.assertFalse((folder / "Dieb.jpg").exists())
@@ -145,6 +153,37 @@ class BilderTests(unittest.TestCase):
             (folder / bz.CACHE_NAME).write_text(json.dumps({"karten": {"Voilà un voleur.|Dieb": None}}), encoding="utf-8")
             result = bz.process(folder, ask=lambda s, u: self.fail("keine KI-Anfrage erwartet") if False else {"karten": []}, get=get, pause=0)
             self.assertFalse((folder / "Dieb.jpg").exists())
+
+    def test_openverse_search_and_mixed_sources(self):
+        body = json.dumps({"results": [
+            {"title": "Pickpocket", "filetype": "jpg", "license": "cc0", "thumbnail": "https://api.openverse.org/v1/images/1/thumb/", "foreign_landing_url": "https://example.org/1",
+             "creator": "Ann", "width": 900, "height": 700, "source": "flickr", "tags": [{"name": "thief"}]},
+            {"title": "by", "filetype": "jpg", "license": "by", "thumbnail": "t", "foreign_landing_url": "p", "width": 900, "height": 700},
+            {"title": "svg", "filetype": "svg", "license": "cc0", "thumbnail": "t", "foreign_landing_url": "p", "width": 900, "height": 700},
+            {"title": "small", "filetype": "png", "license": "pdm", "thumbnail": "t", "foreign_landing_url": "p", "width": 100, "height": 700},
+            {"title": "pd", "filetype": "png", "license": "pdm", "thumbnail": "https://t/2", "foreign_landing_url": "https://example.org/2", "width": 500, "height": 500}]}).encode()
+        found = bz.search_openverse("thief", lambda url: body)
+        self.assertEqual([f["titel"] for f in found], ["Pickpocket", "pd"])
+        self.assertEqual((found[0]["lizenz"], found[1]["lizenz"], found[0]["autor"]), ("CC0", "Public domain", "Ann"))
+        self.assertIn("flickr", found[0]["herkunft"])
+        self.assertEqual(found[0]["beschreibung"], "thief")
+        self.assertEqual(bz.sniff_extension(JPEG), ".jpg")
+        self.assertEqual(bz.sniff_extension(b"\x89PNG\r\n\x1a\n..."), ".png")
+        self.assertIsNone(bz.sniff_extension(b"<html>"))
+
+    def test_one_source_failing_keeps_the_other(self):
+        tmp, folder = self._lesson()
+        ask = lambda s, u: ({"karten": [{"nr": 0, "bildbar": True, "suche": ["thief"]}]} if s == bz.PLAN_SYSTEM else {"karten": [{"nr": 0, "wahl": 0}]})
+
+        def get(url):
+            if "openverse" in url:
+                raise OSError("Openverse down")
+            return commons(hit("File:T.jpg")) if "api.php" in url else JPEG
+
+        with tmp:
+            result = bz.process(folder, dry_run=True, ask=ask, get=get, pause=0)
+        self.assertIn("Dieb", result["ergaenzt"])
+        self.assertIn("Openverse down", result["fehler"])
 
     def test_failed_search_is_not_remembered_as_no_image(self):
         tmp, folder = self._lesson()
@@ -202,9 +241,11 @@ class BilderTests(unittest.TestCase):
             return {"karten": [{"nr": 0, "wahl": 0}]}
 
         def get(url):
+            if "openverse" in url:
+                return EMPTY_OV
             if "api.php" in url:
                 return commons(hit("File:Old.jpg", page="https://commons.example/alt"), hit("File:New.jpg", page="https://commons.example/neu"))
-            return b"N" * 5000
+            return JPEG
 
         with tmp:
             self._with_image(folder)
@@ -233,3 +274,48 @@ class BilderTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TwoImagesTest(unittest.TestCase):
+    def test_pick_allows_up_to_two_distinct(self):
+        entries = [{"nr": 0, "vocabulary": "", "german": "", "kandidaten": [{"titel": "a", "beschreibung": ""}] * 3}]
+        pick = lambda wahl, wahl2: bz.pick_images(entries, lambda s, u: {"karten": [{"nr": 0, "wahl": wahl, "wahl2": wahl2}]})
+        self.assertEqual(pick(0, 2), {0: [0, 2]})
+        self.assertEqual(pick(1, 1), {0: [1]})
+        self.assertEqual(pick(0, 9), {0: [0]})
+        self.assertEqual(pick(None, 1), {})
+
+    def test_image_names_and_hits(self):
+        self.assertEqual(bz.image_names({"image": ["a.jpg", "b.png"]}), ["a.jpg", "b.png"])
+        self.assertEqual(bz.image_names({"image": "a.jpg"}), ["a.jpg"])
+        self.assertEqual(bz.image_names({"image": None}), [])
+        self.assertEqual(bz.as_hits({"titel": "x"}), [{"titel": "x"}])
+        self.assertEqual(bz.as_hits(None), [])
+
+
+class TwoImagesProcessTest(unittest.TestCase):
+    _lesson = BilderTests._lesson
+
+    def test_two_images_saved_as_list_and_replaced_together(self):
+        tmp, folder = self._lesson()
+
+        def ask(system, user):
+            if system == bz.PLAN_SYSTEM:
+                return {"karten": [{"nr": 0, "bildbar": True, "suche": ["thief"]}]}
+            return {"karten": [{"nr": 0, "wahl": 0, "wahl2": 1}]}
+
+        def get(url):
+            if "openverse" in url:
+                return EMPTY_OV
+            if "api.php" in url:
+                return commons(hit("File:Thief.jpg"), hit("File:Mask.jpg"))
+            return JPEG
+
+        with tmp:
+            bz.process(folder, only={"Voilà un voleur.|Dieb"}, ask=ask, get=get, pause=0)
+            data = json.loads((folder / "database-1.json").read_text(encoding="utf-8"))
+            self.assertEqual(data[0]["image"], ["Dieb.jpg", "Dieb 2.jpg"])
+            self.assertEqual(len(json.loads((folder / "bilder-lizenzen.json").read_text(encoding="utf-8"))), 2)
+            result = bz.change(folder, "Dieb", "entfernen", ask=ask, get=get, pause=0)
+            self.assertIsNone(result["fehler"])
+            self.assertFalse((folder / "Dieb.jpg").exists() or (folder / "Dieb 2.jpg").exists())
