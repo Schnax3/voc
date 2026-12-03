@@ -48,7 +48,8 @@
     },
     {
       "dir": "lektionen/dec3-u2-b",
-      "file": "database.json"
+      "file": "database.json",
+      "title": "Dec3 · U2 B"
     },
     {
       "dir": "lektionen/dec3-u2-de",
