@@ -314,7 +314,7 @@ test('Startseite: Gruppen lassen sich komplett an- und abwählen', async ({ brow
   await group.locator('.lnk').click();
   await page.waitForFunction(n => document.querySelectorAll('.grp:nth-of-type(3) input:checked').length === n, total);
   assert.match(await group.locator('.grp-h .mut').innerText(), new RegExp(`${total} von ${total}`));
-  assert.deepEqual((await storage(page, 'vk:sel')).sort(), ['lektionen/dec3-u2-a', 'lektionen/dec3-u2-de', 'lektionen/dec3-u2-rapp']);
+  assert.deepEqual((await storage(page, 'vk:sel')).sort(), ['lektionen/dec3-u2-a', 'lektionen/dec3-u2-b', 'lektionen/dec3-u2-de', 'lektionen/dec3-u2-rapp']);
   assert.equal(await group.locator('.lnk').innerText(), 'keine');
   await group.locator('.lnk').click();
   assert.deepEqual(await storage(page, 'vk:sel'), []);
