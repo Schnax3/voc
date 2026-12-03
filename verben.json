@@ -189,6 +189,25 @@
    "ils ont arrêté"
   ]
  },
+ "cacher": {
+  "inf": "cacher",
+  "praesens": [
+   "je cache",
+   "tu caches",
+   "il cache",
+   "nous cachons",
+   "vous cachez",
+   "ils cachent"
+  ],
+  "passe_compose": [
+   "j'ai caché",
+   "tu as caché",
+   "il a caché",
+   "nous avons caché",
+   "vous avez caché",
+   "ils ont caché"
+  ]
+ },
  "changer de qc.": {
   "inf": "changer",
   "praesens": [
@@ -548,6 +567,25 @@
    "nous avons fouillé",
    "vous avez fouillé",
    "ils ont fouillé"
+  ]
+ },
+ "garder": {
+  "inf": "garder",
+  "praesens": [
+   "je garde",
+   "tu gardes",
+   "il garde",
+   "nous gardons",
+   "vous gardez",
+   "ils gardent"
+  ],
+  "passe_compose": [
+   "j'ai gardé",
+   "tu as gardé",
+   "il a gardé",
+   "nous avons gardé",
+   "vous avez gardé",
+   "ils ont gardé"
   ]
  },
  "imaginer qc": {

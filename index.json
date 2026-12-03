@@ -47,6 +47,10 @@
       "title": "Dec3 · U2 A"
     },
     {
+      "dir": "lektionen/dec3-u2-b",
+      "file": "database.json"
+    },
+    {
       "dir": "lektionen/dec3-u2-de",
       "file": "database.json",
       "title": "Dec3 · U2 Découvertes"
