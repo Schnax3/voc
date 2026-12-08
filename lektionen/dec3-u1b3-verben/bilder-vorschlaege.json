@@ -1,4 +1,9 @@
 {
+  "abgelehnt": {
+    "À l'école, il faut ___ travailler.|In der Schule muss man arbeiten.": [
+      "https://www.rawpixel.com/image/8708889/photo-image-public-domain-people-kid"
+    ]
+  },
   "karten": {
     "C'est vieux et cassé. Ça ne sert plus (⤄encore) à rien. Pour le pauvre Sisyphe, ça ne sert à rien de travailler: Après, la pierre 🪨 va redescendre↙.|zu nichts (mehr) nützen; es nützt zu nichts, etwas zu tun": null,
     "Elle a fini de travailler – maintenant, elle peut rentrer à la maison. Infinitif: finir, je finis, nous finissons, elles finissent, P.C.: j'ai fini|beenden (im Sinne von abschließen)": null,
@@ -15,6 +20,7 @@
       }
     ],
     "Je fais une pause, et puis je vais continuer à (ou: de) travailler.|mit etwas weitermachen": null,
-    "À cette discussion, les gens proposent (Infinitif: proposer) des idées différentes: «On peut faire comme ça…» – «Non, il faut faire comme ça…» Une femme propose au groupe de faire une fête.|vorschlagen": null
+    "À cette discussion, les gens proposent (Infinitif: proposer) des idées différentes: «On peut faire comme ça…» – «Non, il faut faire comme ça…» Une femme propose au groupe de faire une fête.|vorschlagen": null,
+    "À l'école, il faut ___ travailler.|In der Schule muss man arbeiten.": null
   }
 }
