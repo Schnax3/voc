@@ -232,6 +232,7 @@ test('Export und Import behalten den Fehlerzähler', async ({ browser, base }) =
 
 test('Fehlendes Audio: Sprachausgabe als Ersatz, kaputte Bilder verschwinden', async ({ browser, base }) => {
   const { context, page } = await openApp(browser, base, { seed: { 'vk:sel': ['lektionen/dec3-u1b3-verben'] } });
+  await context.route(/\.(jpe?g|png|webp)(\?.*)?$/i, route => route.abort()); // alle Bilder "kaputt", unabhängig davon, welche Karte zuerst kommt
   await page.click('#go'); await page.waitForSelector('.card');
   await page.click('.spk');
   await page.waitForFunction(() => window.__spoken.length > 0);
