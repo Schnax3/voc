@@ -1109,6 +1109,23 @@ test('Bild melden: Knopf nur bei KI-Bildern, legt automatisch ein Issue mit Lekt
   await context.close();
 });
 
+test('Level, Punkte und Erfolge: Punkte pro Antwort, Erfolg-Hinweis, Startseite zeigt Stand, Zurück zieht Punkte ab', async ({ browser, base }) => {
+  const { context, page } = await openApp(browser, base, { seed: { 'vk:sel': ['lektionen/dec3-u1b3-verben'] } });
+  assert.match(await page.textContent('.lern'), /Level 1/);
+  await page.click('#go'); await page.waitForSelector('.card');
+  await page.click('#flip'); await page.click('#yes');
+  let lern = await storage(page, 'vk:lern');
+  assert.equal(lern.xp, 10); assert.equal(lern.answers, 1); assert.ok(lern.ach.first);
+  await page.click('#undo');
+  lern = await storage(page, 'vk:lern');
+  assert.equal(lern.xp, 0); assert.equal(lern.answers, 0); assert.ok(lern.ach.first, 'Erfolge bleiben');
+  await page.click('#end');
+  await page.waitForSelector('.lern');
+  assert.match(await page.textContent('.lern'), /Erfolge \(1 von/);
+  assert.match(await page.textContent('#list'), /% gemeistert/);
+  await context.close();
+});
+
 (async () => {
   const server = await startServer();
   const browser = await chromium.launch();

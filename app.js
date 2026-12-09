@@ -424,6 +424,7 @@ function home() {
     <button id="offline-update" type="button" hidden>Offline-Inhalte aktualisieren</button>
   </div>
   <p class="today" id="today" role="status"></p>
+  <div id="lern-slot"></div>
   <div class="progress goal" id="goal-bar" role="progressbar" aria-label="Tagesziel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><i></i></div>
   <details class="help"><summary>So funktioniert's</summary>
     <p>Jede Karte liegt in einem von 5 Kästen. Weißt du sie, rückt sie einen Kasten weiter und kommt erst nach ${DAYS.slice(1).join(', ')} Tagen wieder. Weißt du sie nicht, geht sie zurück in Kasten 1 und kommt in der Runde gleich nochmal.</p>
@@ -449,6 +450,7 @@ function home() {
   $('#dir').value = opt.dir; $('#all').checked = opt.all; $('#limit').value = String(opt.limit || 0);
   $('#hard').checked = opt.hard || false;
   renderToday();
+  if (typeof lernstandPanel === 'function') lernstandPanel($('#lern-slot'));
   if (typeof mountGeheim === 'function') mountGeheim($('#secret-slot'));
   const setOpt = () => {
     opt = { ...opt, dir: $('#dir').value, all: $('#all').checked, hard: $('#hard').checked, limit: Number($('#limit').value) };
@@ -553,7 +555,7 @@ function list() {
       if (n !== null) {
         const box = [0, 0, 0, 0, 0]; let due = 0, hard = 0;
         ids.forEach(id => { const s = st(id); box[s.b - 1]++; if (s.d <= now) due++; if (isHard(id)) hard++; });
-        info = `${n} Karten · ${due} fällig${hard ? ` · ${hard} schwierig` : ''}`;
+        info = `${n} Karten · ${due} fällig${hard ? ` · ${hard} schwierig` : ''} · ${Math.round(box[4] / n * 100)} % gemeistert`;
         bar = `<div class="bar" title="Kasten 1–5: ${box.join(' / ')}">${box.map(x => `<i style="width:${n ? x / n * 100 : 0}%"></i>`).join('')}</div>`;
       }
       return `<label class="row" title="${esc(t.title || t.dir)}"><input type="checkbox" data-d="${esc(t.dir)}" ${sel.has(t.dir) ? 'checked' : ''}>
@@ -663,6 +665,7 @@ function learn(q, isReview = false) {
   let lastAuto = null;
   let shown = false, hint = false, typedAnswer = '', typedForms = {}, ok = 0, bad = 0, retyped = false, retypeOpen = false;
   const total = q.length, missed = new Map(), history = [];
+  if (typeof lernstandStart === 'function') lernstandStart();
   const roundCards = [...new Map(q.map(x => [x.c.id, x.c]).filter(([, c]) => c)).values()];
   const lessons = [...new Set(q.map(x => titleOf(x.c.table)))];
   const preloadedImages = new Set();
@@ -694,6 +697,7 @@ function learn(q, isReview = false) {
     const newlyMissed = !good && !missed.has(it.c.id);
     history.push({ it, prev: P[it.c.id], good, newlyMissed });
     bumpToday(1);
+    history[history.length - 1].gain = typeof lernstandAnswer === 'function' ? lernstandAnswer(good, s.b, nb) : null;
     if (goalToday() > 0 && (S[dayKey(new Date())] || 0) === goalToday()) showToast('🎯 Tagesziel erreicht! Du kannst einfach weiterlernen.');
     P[it.c.id] = { b: nb, d: Date.now() + (good ? DAYS[nb - 1] * 864e5 : 0), w: good ? Math.max(0, (s.w || 0) - 1) : (s.w || 0) + 1 };
     save();
@@ -705,6 +709,7 @@ function learn(q, isReview = false) {
     const h = history.pop(); if (!h) return;
     stopAudio();
     bumpToday(-1);
+    if (typeof lernstandUndo === 'function') lernstandUndo(h.gain);
     if (h.good) ok--; else { q.pop(); bad--; if (h.newlyMissed) missed.delete(h.it.c.id); }
     q.unshift(h.it);
     if (h.prev) P[h.it.c.id] = h.prev; else delete P[h.it.c.id];
@@ -924,8 +929,9 @@ function learn(q, isReview = false) {
       : '<p class="mut">Alle Karten gleich beim ersten Mal richtig. Stark!</p>';
     const today = S[dayKey(new Date())] || 0, goal = goalToday();
     const goalLine = goal ? `<p class="mut">${today >= goal ? `🎯 Tagesziel erreicht: ${cards(today)} heute.` : `Heute ${today} von ${cards(goal)}. Noch ${goal - today} bis zum Ziel.`}</p>` : '';
+    const lernLine = typeof lernstandRound === 'function' ? lernstandRound({ total, first }) : '';
     const reviewNote = more && review ? '<p class="mut">Heute ist nichts mehr fällig. Es geht mit einer Wiederholung weiter: Du bekommst die Karten, die am schwächsten sind.</p>' : '';
-    app.innerHTML = `<h1>Runde geschafft! 🎉</h1><p class="big">${first} von ${total} beim ersten Mal richtig</p>${goalLine}${list}${reviewNote}
+    app.innerHTML = `<h1>Runde geschafft! 🎉</h1><p class="big">${first} von ${total} beim ersten Mal richtig</p>${goalLine}${lernLine}${list}${reviewNote}
       <div class="btns">${more ? `<button id="again" class="primary">Weiter lernen (${cards(more)})</button>` : ''}<button id="back"${more ? '' : ' class="primary"'}>${more ? 'Aufhören' : 'Zurück zur Auswahl'}</button></div>
       ${more && !keysOff() ? '<p class="hint">Mit Enter geht es sofort weiter.</p>' : ''}
       <p class="end-note"><button id="suggest" type="button" class="lnk-btn">💡 Verbesserung vorschlagen</button></p>`;

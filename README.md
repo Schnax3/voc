@@ -211,3 +211,7 @@ optional). Ist sie falsch, öffnet sich ein Fenster mit der richtigen Schreibwei
 Bei Bildern, die die KI ergänzt hat (Eintrag in `bilder-lizenzen.json` der Lektion), zeigt die Lernkarte unter dem Bild „⚑ Bild melden". Ein Klick (nach Bestätigung) legt automatisch ein Issue mit der Zeile `Bildmeldung: lektion=…; karte=…; datei=…` an. Die KI-Issue-Automatik erkennt es, sucht über `bilder_zuordnen.py --aendern` ein neues lizenzfreies Bild und öffnet einen Pull Request. Jede Meldung wird pro Gerät nur einmal gesendet.
 
 Pro Karte sind bis zu 2 Bilder möglich: Wenn ein Bild das Motiv nicht allein zeigt, darf die KI ein zweites ergänzen (Feld `image` wird dann eine Liste). Bei „Bild melden" oder einem KI-Issue werden beide Bilder zusammen ersetzt.
+
+### Level, Punkte und Erfolge
+
+Zur Motivation gibt es auf der Startseite ein Level mit Fortschrittsbalken (`lernstand.js`): richtig +10 Punkte, falsch +2, Karte erreicht Kasten 5 +25. Dazu 13 Erfolge (Serien, Anzahl Karten, gemeisterte Karten, Tagesziel, fehlerfreie Runde, Level 5). Beim Rundenende steht, wie viele Punkte es gab. In der Lektionsliste steht zusätzlich der Anteil gemeisterter Karten in Prozent. Alles liegt nur lokal im Browser (`vk:lern`).
