@@ -97,7 +97,7 @@ test('Lektionsliste kommt aus index.json, nicht aus der GitHub-API', async ({ br
   const titles = await page.locator('.row b').allTextContents();
   assert.ok(titles.includes('Teil A') && titles.includes('Tu te rappelles'), `Anzeigename fehlt: ${titles}`);
   const groups = await page.locator('.grp h2').allTextContents();
-  assert.deepEqual(groups, ['Dec2 · U7', 'Dec3 · U1', 'Dec3 · U2', 'Übungen'], 'Lektionen sind nach Einheit gruppiert');
+  assert.deepEqual(groups, ['Dec2 · U7', 'Dec3 · U1', 'Dec3 · U2', 'Dec3 · U3', 'Übungen'], 'Lektionen sind nach Einheit gruppiert');
   assert.deepEqual(stats.errors, []);
   await context.close();
 });
