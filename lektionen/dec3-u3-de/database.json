@@ -10,7 +10,7 @@
     "french": "Le pays, c'est la Belgique → Il est belge, elle est belge.",
     "german": "belgisch",
     "vocabulary": "la Belgique belge belge",
-    "image": null,
+    "image": "belgisch.jpg",
     "audio": null
   },
   {
@@ -31,21 +31,21 @@
     "french": "Voilà quelques maires (chefs de villes) devant un hôtel de ville – le bâtiment avec le bureau du maire.",
     "german": "Rathaus",
     "vocabulary": "un hôtel de ville",
-    "image": null,
+    "image": "Rathaus.jpg",
     "audio": null
   },
   {
     "french": "Un beffroi, c'est une tour avec une cloche.",
     "german": "Glockenturm",
     "vocabulary": "Un beffroi",
-    "image": null,
+    "image": "Glockenturm.jpg",
     "audio": null
   },
   {
     "french": "Voilà une braderie: Les gens vendent des choses de seconde main pas chères dans la rue.",
     "german": "Flohmarkt",
     "vocabulary": "une braderie",
-    "image": null,
+    "image": "Flohmarkt.jpg",
     "audio": null
   },
   {
@@ -59,7 +59,7 @@
     "french": "Il y a toujours beaucoup de visiteurs (des gens qui paient pour y aller) sur la tour Eiffel (f: une visiteuse).",
     "german": "Besucher",
     "vocabulary": "visiteurs une visiteuse",
-    "image": null,
+    "image": "Besucher.jpg",
     "audio": null
   },
   {
@@ -73,7 +73,7 @@
     "french": "Voilà les habitants (un habitant, une habitante) de la maison: les gens qui y habitent.",
     "german": "Einwohner / Bewohner",
     "vocabulary": "habitants habitant habitante",
-    "image": null,
+    "image": "Einwohner - Bewohner.jpg",
     "audio": null
   },
   {
@@ -101,7 +101,7 @@
     "french": "Voilà un carrefour – quatre rues se rencontrent ici.",
     "german": "Kreuzung",
     "vocabulary": "carrefour",
-    "image": null,
+    "image": "Kreuzung.jpg",
     "audio": null
   },
   {
@@ -115,14 +115,14 @@
     "french": "La ville de Bruxelles est la capitale de la Belgique.",
     "german": "Brüssel",
     "vocabulary": "Bruxelles",
-    "image": null,
+    "image": "Brüssel.jpg",
     "audio": null
   },
   {
     "french": "La ville de Londres est la capitale de la Grande-Bretagne.",
     "german": "London",
     "vocabulary": "Londres",
-    "image": null,
+    "image": "London.jpg",
     "audio": null
   },
   {
@@ -136,7 +136,7 @@
     "french": "Un musée est un‿endroit important pour la culture.",
     "german": "Kultur",
     "vocabulary": "la culture",
-    "image": null,
+    "image": "Kultur.jpg",
     "audio": null
   },
   {
@@ -164,21 +164,21 @@
     "french": "Voilà un théâtre ancien (f: ancienne) – il a plus de 2000 ans.",
     "german": "alt",
     "vocabulary": "ancien ancienne",
-    "image": null,
+    "image": "alt.jpg",
     "audio": null
   },
   {
     "french": "Ils sont très vivants (f: Elle est vivante) – ils sont toujours pleins d'énergie.",
     "german": "lebhaft",
     "vocabulary": "vivants vivante",
-    "image": null,
+    "image": "lebhaft.jpg",
     "audio": null
   },
   {
     "french": "C'est du savon pour se laver les mains.",
     "german": "Seife",
     "vocabulary": "du savon",
-    "image": null,
+    "image": "Seife.jpg",
     "audio": null
   },
   {
@@ -192,7 +192,7 @@
     "french": "La bouillabaisse est une soupe au poisson provençale.",
     "german": "provenzalische Fischsuppe",
     "vocabulary": "La bouillabaisse",
-    "image": null,
+    "image": "provenzalische Fischsuppe.jpg",
     "audio": null
   },
   {

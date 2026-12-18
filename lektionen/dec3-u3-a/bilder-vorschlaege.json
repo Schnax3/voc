@@ -1,0 +1,22 @@
+{
+  "karten": {
+    "= Comme (Parce qu') il fait beau, on va sortir.|Da… (parce que geht nicht am Satzanfang!)": null,
+    "Avant de (⤄Après) nager à la piscine, il faut se doucher.|Bevor…": null,
+    "C'est Chefchaouen, une ville marocaine et le tajine, un repas marocain.|marokkanisch": [
+      {
+        "autor": "PeleYoetz",
+        "beschreibung": "A table full of Moroccan Jewish treats including coconut cookies, peanut cookies, date treats, ma'amoul, chebakia and others.",
+        "datei": "https://upload.wikimedia.org/wikipedia/commons/5/53/Moroccan_Sweets.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "lizenz": "CC0",
+        "mime": "image/png",
+        "seite": "https://commons.wikimedia.org/wiki/File:Moroccan_Sweets.png",
+        "titel": "File:Moroccan Sweets.png"
+      }
+    ],
+    "Ces femmes ont participé à un cours d'intégration (f.).|Integration": null,
+    "Elle vient d'arriver à la maison. = Elle est arrivée à la maison il y a quelques secondes.|ist gerade angekommen": null,
+    "Il est fou → C'est la folie.|Wahnsinn": null,
+    "Le candidat a donné la mauvaise réponse (⤄ la réponse correcte).|falsche Antwort": null,
+    "Mère: «Qu'est-ce que tu fais?»Enfant: «Je suis en train de lire un livre» = je lis un livre en ce moment.|Ich lese gerade.": null
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "karten": {
+    "Au centre, tu vois nos points communs (un point commun) ⤄ nos différences.|Gemeinsamkeiten": null,
+    "C'est la (mer) Méditerranée|Mittelmeer": null,
+    "Dans cette image il y a plus de (>100) cent personnes.|über": null,
+    "Il vient des‿États-Unis et il parle français avec un‿accent américain.|Akzent": null,
+    "L'Espagne est au ____ sud de la France.|südlich von (außerhalb des Gebiets)": null,
+    "La Belgique est au ____ nord de la France.|nördlich von (außerhalb des Gebiets)": null,
+    "La fille sait ce qu'elle veut – elle a un caractère spécial.|Charakter": null,
+    "Les moules sont une spécialité belge – quand on va en Belgique, il faut en manger.|Spezialität": null,
+    "Lille est dans le nord de la France.|im Norden von (innerhalb des Gebiets)": null,
+    "Marseille est dans le sud de la France.|im Süden von (innerhalb des Gebiets)": null,
+    "Voici l'Europe – un continent.|Europa": null,
+    "Voilà le drapeau européen (=d'Europe) – Elle est européenne.|europäisch": null,
+    "Voilà un quartier multiculturel – des gens de cultures très différentes y habitent ensemble.|multikulturell": [
+      {
+        "autor": "Courtesy of NIAID Ryan Kissinger",
+        "beschreibung": "Diverse group of people",
+        "datei": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Group_of_People_%28NIH_BioArt_185%29.png/960px-Group_of_People_%28NIH_BioArt_185%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "lizenz": "Public domain",
+        "mime": "image/png",
+        "seite": "https://commons.wikimedia.org/wiki/File:Group_of_People_(NIH_BioArt_185).png",
+        "titel": "File:Group of People (NIH BioArt 185).png"
+      }
+    ]
+  }
+}
