@@ -62,6 +62,16 @@
       "title": "Dec3 · U2 Tu te rappelles"
     },
     {
+      "dir": "lektionen/dec3-u3-a",
+      "file": "database.json",
+      "title": "Dec3 · U3 A"
+    },
+    {
+      "dir": "lektionen/dec3-u3-de",
+      "file": "database.json",
+      "title": "Dec3 · U3 Découvertes"
+    },
+    {
       "dir": "uebungen/passe-compose",
       "file": "uebung.json",
       "title": "Übung · Les formes du passé composé"

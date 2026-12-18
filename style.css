@@ -216,3 +216,15 @@ details.rules.compact{margin-top:12px}
 
 .img-report{display:block;margin:6px auto 0;font-size:.8rem;opacity:.85}
 .img-report:disabled{opacity:.6;text-decoration:none}
+
+.lern{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.lern-h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.lern .progress{margin:6px 0 0}
+.lern-ach{margin-top:8px}
+.lern-ach summary{cursor:pointer;font-weight:600}
+.lern-ach ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.lern-ach li{display:flex;gap:10px;align-items:center}
+.lern-ach li.off{opacity:.55}
+.lern-ach .ico{font-size:1.4rem;width:1.8rem;text-align:center}
+.lern-ach li .mut{display:block;font-size:.85rem}
+.lern-round{line-height:1.6}

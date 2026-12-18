@@ -1291,6 +1291,25 @@
    "ils ont sonné"
   ]
  },
+ "surveiller": {
+  "inf": "surveiller",
+  "praesens": [
+   "je surveille",
+   "tu surveilles",
+   "il surveille",
+   "nous surveillons",
+   "vous surveillez",
+   "ils surveillent"
+  ],
+  "passe_compose": [
+   "j'ai surveillé",
+   "tu as surveillé",
+   "il a surveillé",
+   "nous avons surveillé",
+   "vous avez surveillé",
+   "ils ont surveillé"
+  ]
+ },
  "terminer": {
   "inf": "terminer",
   "praesens": [
