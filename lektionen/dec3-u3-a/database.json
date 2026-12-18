@@ -17,7 +17,7 @@
     "french": "La touriste: «Deux euros seulement? Ce n'est pas cher! C'est‿une bonne affaire.»",
     "german": "ein Schnäppchen",
     "vocabulary": "une bonne affaire",
-    "image": null,
+    "image": "ein Schnäppchen.jpg",
     "audio": null
   },
   {
@@ -31,7 +31,7 @@
     "french": "Voici un Anglais et une Anglaise clichés.",
     "german": "Engländer(in)",
     "vocabulary": "Anglais Anglaise",
-    "image": null,
+    "image": "Engländer(in).jpg",
     "audio": null
   },
   {
@@ -59,21 +59,21 @@
     "french": "Il n'y a rien dans le verre – Le verre est vide. La bouteille est vide aussi.",
     "german": "leer",
     "vocabulary": "vide vide",
-    "image": null,
+    "image": "leer.jpg",
     "audio": null
   },
   {
     "french": "Voici une caméra pour surveiller le couloir. Comme ça, le principal voit si des‿élèves font des bêtises.",
     "german": "überwachen",
     "vocabulary": "surveiller",
-    "image": null,
+    "image": "überwachen.jpg",
     "audio": null
   },
   {
     "french": "Il travaille dans un bar pendant les week-ends. Il a un job dans un bar.",
     "german": "ein Job",
     "vocabulary": "un job",
-    "image": null,
+    "image": "ein Job.jpg",
     "audio": null
   },
   {
@@ -87,21 +87,21 @@
     "french": "Il est stressé / Elle est stressée.",
     "german": "gestresst",
     "vocabulary": "stressé stressée",
-    "image": null,
+    "image": "gestresst.jpg",
     "audio": null
   },
   {
     "french": "Voilà une carte __ mémoire.",
     "german": "Speicherkarte",
     "vocabulary": "une carte __ mémoire",
-    "image": null,
+    "image": "Speicherkarte.jpg",
     "audio": null
   },
   {
     "french": "C'est‿un appareil photo",
     "german": "ein Fotoapparat",
     "vocabulary": "un appareil photo",
-    "image": null,
+    "image": "ein Fotoapparat.jpg",
     "audio": null
   },
   {
@@ -115,14 +115,14 @@
     "french": "Ils font la fête.",
     "german": "feiern",
     "vocabulary": "font la fête",
-    "image": null,
+    "image": "feiern.jpg",
     "audio": null
   },
   {
     "french": "C'est le Maroc (et le Sahara occidental, un pays occupé). → Il habite au Maroc. Il vient du Maroc.",
     "german": "Marokko",
     "vocabulary": "le Maroc au Maroc du Maroc",
-    "image": null,
+    "image": "Marokko.jpg",
     "audio": null
   },
   {

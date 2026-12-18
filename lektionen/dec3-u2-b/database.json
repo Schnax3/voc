@@ -3,7 +3,7 @@
     "french": "Il a fait une découverte (verbe: découvrir qc.): Il a trouvé un nouveau pays.",
     "german": "Entdeckung",
     "vocabulary": "une découverte découvrir",
-    "image": null,
+    "image": "Entdeckung.jpg",
     "audio": null
   },
   {
@@ -24,7 +24,7 @@
     "french": "Voici comment une chenille 🐛 devient (Infinitif: devenir, je deviens, nous devenons, ils deviennent, PC: je suis devenu) un beau papillon 🦋.",
     "german": "werden",
     "vocabulary": "devient devenir deviens devenons deviennent suis devenu",
-    "image": null,
+    "image": "werden.png",
     "audio": null
   },
   {
@@ -38,7 +38,7 @@
     "french": "Il ne veut pas partager le gâteau avec son copain: Il veut tout garder pour lui-même.",
     "german": "behalten",
     "vocabulary": "garder",
-    "image": null,
+    "image": "behalten.jpg",
     "audio": null
   },
   {
@@ -52,14 +52,14 @@
     "french": "J'ai compris la leçon. Maintenant, tout est clair (f: claire) pour moi.",
     "german": "klar",
     "vocabulary": "clair claire",
-    "image": null,
+    "image": "klar.jpg",
     "audio": null
   },
   {
     "french": "Le bleu à gauche est plus clair que le bleu à droite",
     "german": "hell",
     "vocabulary": "clair",
-    "image": null,
+    "image": "hell.png",
     "audio": null
   },
   {
@@ -80,14 +80,14 @@
     "french": "une heure > une minute > une seconde",
     "german": "Sekunde",
     "vocabulary": "une seconde",
-    "image": null,
+    "image": "Sekunde.jpg",
     "audio": null
   },
   {
     "french": "Ils courent (Infinitif: courir) très vite. Je cours, il court, nous courons, ils courent, PC: j'ai couru",
     "german": "laufen, rennen",
     "vocabulary": "courent courir cours court courons courent j'ai couru",
-    "image": null,
+    "image": "laufen, rennen.jpg",
     "audio": null
   },
   {
@@ -101,7 +101,7 @@
     "french": "Ils éclatent de rire.",
     "german": "platzen vor Lachen / in Gelächter ausbrechen",
     "vocabulary": "éclatent de",
-    "image": null,
+    "image": "platzen vor Lachen - in Gelächter ausbrechen.jpg",
     "audio": null
   },
   {
@@ -115,7 +115,7 @@
     "french": "C'est‿une armoire.",
     "german": "Schrank",
     "vocabulary": "une armoire",
-    "image": null,
+    "image": "Schrank.jpg",
     "audio": null
   },
   {
@@ -213,7 +213,7 @@
     "french": "Elle est pâle (m: pâle) – toute blanche au visage.",
     "german": "bleich",
     "vocabulary": "pâle pâle",
-    "image": null,
+    "image": "bleich.jpg",
     "audio": null
   },
   {
@@ -234,7 +234,7 @@
     "french": "Il travaille à la police.",
     "german": "Polizei",
     "vocabulary": "la police",
-    "image": null,
+    "image": "Polizei.jpg",
     "audio": null
   }
 ]

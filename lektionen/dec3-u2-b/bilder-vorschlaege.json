@@ -1,0 +1,41 @@
+{
+  "karten": {
+    "Avec l'explosion, la fenêtre a éclaté (Infinitif: éclater): Maintenant, il y a du verre partout.|platzen, bersten": null,
+    "Chaque fois que (=Toujours quand) tu viens, nous sommes contents.|Immer wenn": null,
+    "Elle se cache derrière une chaise – comme ça, on ne peut pas la voir.|sich verstecken": null,
+    "Ici, on peut cacher un document – comme ça, on ne peut pas le trouver.|etwas verstecken": null,
+    "Il regarde la télé de près (⤄ de loin). Ce n'est pas bon pour la santé.|aus der Nähe": null,
+    "Il y a eu un crime et j'ai une idée de qui l'a fait peut-être. Alors, je vais à la police pour dénoncer un criminel. Les élèves détestent quand un camarade les dénonce au prof, quand il dit au prof: « Machin a fait ça, et Untel a fait ça ».|anzeigen, verraten": null,
+    "Je n'arrive pas à ouvrir la porte (Infinitif: arriver à faire qc.)! – C'est impossible pour moi!|etw. nicht schaffen": null,
+    "La mère dit: Il faut apprendre ton vocabulaire. Sinon (si tu ne fais pas ça), je ne te laisse pas sortir avec tes copains.|sonst": null,
+    "La police a trouvé le voleur. Maintenant, elle va au tribunal et elle accuse l'homme du vol (Infinitif: accuser qn. de qc.)|anklagen": null,
+    "Le 1er septembre, nous sommes rentrés des vacances. Le lendemain (=le jour après), l'école a commencé.|am nächsten Tag / der nächste Tag": null,
+    "Le garçon dit: « J'ai fait des bêtises, je suis désolé. Pardonne-moi ___ les bêtises, s'il te plaît! » (Infinitif: pardonner qc. à qn.)|vergeben": null,
+    "Les bonshommes marron sont autour du bonhomme rouge.|um… herum": null,
+    "Pendant que tu t'amuses (s'amuser), moi, je travaille!|während": null,
+    "Quand tu es malade, tu ne peux pas sortir de l'école comme ça. Il te faut un papier du secrétariat – une autorisation de sortir.|Erlaubnis": null,
+    "Sherlock Holmes a un soupçon. Il croit savoir qui est le criminel. Il pense que c'est Untel. Il soupçonne Untel du crime (Infinitif: soupçonner qn.).|verdächtigen": null,
+    "Voici des casiers (un casier)|Schließfach": [
+      {
+        "autor": "Photo: Andreas Praefcke, cropped by Zanaq",
+        "beschreibung": "Lockers/Bagagekluizen Tropenmuseum Amsterdam",
+        "datei": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Tropenmuseum_lockers_-_cropped.png/960px-Tropenmuseum_lockers_-_cropped.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "lizenz": "Public domain",
+        "mime": "image/png",
+        "seite": "https://commons.wikimedia.org/wiki/File:Tropenmuseum_lockers_-_cropped.png",
+        "titel": "File:Tropenmuseum lockers - cropped.png"
+      }
+    ],
+    "Voici le vol d'un porte-monnaie.|Diebstahl": [
+      {
+        "autor": "Photos taken by 전민조 and hosted by the National Museum of Korean Contemporary History",
+        "beschreibung": "Pick-pocketing gang on the Gyeongin Line from Incheon to Seoul.",
+        "datei": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Pickpocket_caught_by_camera_1972-07.png/960px-Pickpocket_caught_by_camera_1972-07.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "lizenz": "Public domain",
+        "mime": "image/png",
+        "seite": "https://commons.wikimedia.org/wiki/File:Pickpocket_caught_by_camera_1972-07.png",
+        "titel": "File:Pickpocket caught by camera 1972-07.png"
+      }
+    ]
+  }
+}
