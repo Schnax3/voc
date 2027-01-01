@@ -448,5 +448,41 @@
     "wo": {
       "vocabulary": "déjà n'est pas encore"
     }
+  },
+  {
+    "lektion": "dec3-u3-de",
+    "feld": "vocabulary",
+    "alt": "au ____",
+    "neu": "au nord",
+    "wo": {
+      "german": "nördlich von (außerhalb des Gebiets)"
+    }
+  },
+  {
+    "lektion": "dec3-u3-de",
+    "feld": "french",
+    "alt": "au ____ nord de",
+    "neu": "au nord de",
+    "wo": {
+      "german": "nördlich von (außerhalb des Gebiets)"
+    }
+  },
+  {
+    "lektion": "dec3-u3-de",
+    "feld": "vocabulary",
+    "alt": "au ____",
+    "neu": "au sud",
+    "wo": {
+      "german": "südlich von (außerhalb des Gebiets)"
+    }
+  },
+  {
+    "lektion": "dec3-u3-de",
+    "feld": "french",
+    "alt": "au ____ sud de",
+    "neu": "au sud de",
+    "wo": {
+      "german": "südlich von (außerhalb des Gebiets)"
+    }
   }
 ]

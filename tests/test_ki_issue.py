@@ -113,3 +113,33 @@ class ReportButtonTriagePromptTest(unittest.TestCase):
     def test_prompt_knows_the_report_button_format(self):
         self.assertIn("Bildmeldung: lektion=", ki.SYSTEM_TRIAGE)
         self.assertIn("Bild melden:", ki.SYSTEM_TRIAGE)
+
+
+class CorrectionRequestTest(unittest.TestCase):
+    LESSONS = ["dec3-u3-de", "dec2-u7a"]
+    CARDS = [{"french": "La Belgique est au ____ nord de la France.", "german": "nördlich von", "vocabulary": "au ____"},
+             {"french": "L'Espagne est au ____ sud de la France.", "german": "südlich von", "vocabulary": "au ____"}]
+
+    def test_triage_keeps_correction_and_it_is_not_a_code_change(self):
+        plan = ki.normalize_triage({"art": "vokabel", "aufwand": "klein", "umsetzbar": True, "dateien": ["app.js"],
+                                    "korrektur": {"lektion": "dec3-u3-de", "stichwort": "au ____", "wunsch": "au nord"}}, self.LESSONS)
+        self.assertEqual(plan["korrektur"], {"lektion": "dec3-u3-de", "stichwort": "au ____", "wunsch": "au nord"})
+        self.assertFalse(plan["umsetzbar"])
+
+    def test_unknown_lesson_or_missing_keyword_is_dropped(self):
+        for bad in ({"lektion": "../x", "stichwort": "a"}, {"lektion": "dec3-u3-de", "stichwort": ""}, "text", None):
+            self.assertIsNone(ki.normalize_correction_request(bad, self.LESSONS), bad)
+
+    def test_rules_are_checked_against_real_cards(self):
+        ok = {"feld": "vocabulary", "alt": "au ____", "neu": "au nord", "wo": {"german": "nördlich von"}}
+        rules, errors = ki.validate_corrections([ok], "dec3-u3-de", self.CARDS)
+        self.assertEqual((len(rules), errors), (1, []))
+        self.assertEqual(rules[0]["lektion"], "dec3-u3-de")
+        for bad in ({**ok, "wo": {"vocabulary": "au ____"}},        # trifft zwei Karten
+                    {**ok, "alt": "gibt es nicht"},                  # alter Text fehlt
+                    {**ok, "wo": {}},                                # keine Einschränkung
+                    {**ok, "feld": "image"},                         # Feld nicht erlaubt
+                    {**ok, "neu": "au ____"},                        # keine Änderung
+                    {**ok, "neu": "<script>x</script>"}):            # verbotenes Muster
+            self.assertEqual(ki.validate_corrections([bad], "dec3-u3-de", self.CARDS)[0], [], bad)
+        self.assertEqual(ki.validate_corrections([], "dec3-u3-de", self.CARDS)[0], [])
