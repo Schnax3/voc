@@ -9,7 +9,7 @@
   {
     "french": "Mère: «Qu'est-ce que tu fais?»Enfant: «Je suis en train de lire un livre» = je lis un livre en ce moment.",
     "german": "Ich lese gerade.",
-    "vocabulary": "suis en train de",
+    "vocabulary": "être en train de",
     "image": null,
     "audio": null
   },
@@ -91,10 +91,10 @@
     "audio": null
   },
   {
-    "french": "Voilà une carte __ mémoire.",
+    "french": "Voilà une carte mémoire.",
     "german": "Speicherkarte",
-    "vocabulary": "une carte __ mémoire",
-    "image": "Speicherkarte.jpg",
+    "vocabulary": "une carte mémoire",
+    "image": null,
     "audio": null
   },
   {
@@ -142,7 +142,7 @@
   {
     "french": "Ces femmes ont participé à un cours d'intégration (f.).",
     "german": "Integration",
-    "vocabulary": "d'intégration (f.)",
+    "vocabulary": "l'intégration (f.)",
     "image": null,
     "audio": null
   }

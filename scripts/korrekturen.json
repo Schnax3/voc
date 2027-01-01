@@ -448,5 +448,176 @@
     "wo": {
       "vocabulary": "déjà n'est pas encore"
     }
+  },
+  {
+    "lektion": "dec3-u3-de",
+    "feld": "vocabulary",
+    "alt": "au ____",
+    "neu": "au nord",
+    "wo": {
+      "german": "nördlich von (außerhalb des Gebiets)"
+    }
+  },
+  {
+    "lektion": "dec3-u3-de",
+    "feld": "french",
+    "alt": "au ____ nord de",
+    "neu": "au nord de",
+    "wo": {
+      "german": "nördlich von (außerhalb des Gebiets)"
+    }
+  },
+  {
+    "lektion": "dec3-u3-de",
+    "feld": "vocabulary",
+    "alt": "au ____",
+    "neu": "au sud",
+    "wo": {
+      "german": "südlich von (außerhalb des Gebiets)"
+    }
+  },
+  {
+    "lektion": "dec3-u3-de",
+    "feld": "french",
+    "alt": "au ____ sud de",
+    "neu": "au sud de",
+    "wo": {
+      "german": "südlich von (außerhalb des Gebiets)"
+    }
+  },
+  {
+    "lektion": "dec3-u3-de",
+    "feld": "vocabulary",
+    "alt": "dans le",
+    "neu": "dans le nord de",
+    "wo": {
+      "german": "im Norden von (innerhalb des Gebiets)"
+    }
+  },
+  {
+    "lektion": "dec3-u3-de",
+    "feld": "vocabulary",
+    "alt": "dans le",
+    "neu": "dans le sud de",
+    "wo": {
+      "german": "im Süden von (innerhalb des Gebiets)"
+    }
+  },
+  {
+    "lektion": "dec3-u3-a",
+    "feld": "vocabulary",
+    "alt": "suis en train de",
+    "neu": "être en train de",
+    "wo": {
+      "german": "Ich lese gerade."
+    }
+  },
+  {
+    "lektion": "dec3-u3-a",
+    "feld": "vocabulary",
+    "alt": "d'intégration (f.)",
+    "neu": "l'intégration (f.)",
+    "wo": {
+      "german": "Integration"
+    }
+  },
+  {
+    "lektion": "dec3-u3-a",
+    "feld": "vocabulary",
+    "alt": "une carte __ mémoire",
+    "neu": "une carte mémoire",
+    "wo": {
+      "german": "Speicherkarte"
+    }
+  },
+  {
+    "lektion": "dec3-u3-a",
+    "feld": "french",
+    "alt": "une carte __ mémoire",
+    "neu": "une carte mémoire",
+    "wo": {
+      "german": "Speicherkarte"
+    }
+  },
+  {
+    "lektion": "dec3-u2-a",
+    "feld": "vocabulary",
+    "alt": "la pêche",
+    "neu": "avoir la pêche",
+    "wo": {
+      "german": "gut drauf sein"
+    }
+  },
+  {
+    "lektion": "dec3-u2-a",
+    "feld": "vocabulary",
+    "alt": "l'impression",
+    "neu": "avoir l'impression que",
+    "wo": {
+      "german": "Ich habe den Eindruck, dass…"
+    }
+  },
+  {
+    "lektion": "dec3-u2-de",
+    "feld": "vocabulary",
+    "alt": "l'objet",
+    "neu": "être l'objet de",
+    "wo": {
+      "german": "Alle Blicke richten sich auf mich."
+    }
+  },
+  {
+    "lektion": "dec3-u2-b",
+    "feld": "vocabulary",
+    "alt": "lendemain",
+    "neu": "le lendemain",
+    "wo": {
+      "german": "am nächsten Tag / der nächste Tag"
+    }
+  },
+  {
+    "lektion": "dec3-u2-b",
+    "feld": "vocabulary",
+    "alt": "Pendant que t'amuses",
+    "neu": "pendant que",
+    "wo": {
+      "german": "während"
+    }
+  },
+  {
+    "lektion": "dec3-u2-b",
+    "feld": "vocabulary",
+    "alt": "autour du",
+    "neu": "autour de",
+    "wo": {
+      "german": "um… herum"
+    }
+  },
+  {
+    "lektion": "dec3-u2-b",
+    "feld": "vocabulary",
+    "alt": "un soupçon soupçonne du soupçonner qn.",
+    "neu": "soupçonner qn.",
+    "wo": {
+      "german": "verdächtigen"
+    }
+  },
+  {
+    "lektion": "dec3-u2-b",
+    "feld": "vocabulary",
+    "alt": "Pardonne -moi ___ les pardonner qc. à qn.",
+    "neu": "pardonner qc. à qn.",
+    "wo": {
+      "german": "vergeben"
+    }
+  },
+  {
+    "lektion": "dec3-u2-b",
+    "feld": "vocabulary",
+    "alt": "accuse du accuser qn. de qc.",
+    "neu": "accuser qn. de qc.",
+    "wo": {
+      "german": "anklagen"
+    }
   }
 ]

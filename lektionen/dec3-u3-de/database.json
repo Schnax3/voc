@@ -205,28 +205,28 @@
   {
     "french": "Lille est dans le nord de la France.",
     "german": "im Norden von (innerhalb des Gebiets)",
-    "vocabulary": "dans le",
+    "vocabulary": "dans le nord de",
     "image": null,
     "audio": null
   },
   {
     "french": "Marseille est dans le sud de la France.",
     "german": "im Süden von (innerhalb des Gebiets)",
-    "vocabulary": "dans le",
+    "vocabulary": "dans le sud de",
     "image": null,
     "audio": null
   },
   {
-    "french": "La Belgique est au ____ nord de la France.",
+    "french": "La Belgique est au nord de la France.",
     "german": "nördlich von (außerhalb des Gebiets)",
-    "vocabulary": "au ____",
+    "vocabulary": "au nord",
     "image": null,
     "audio": null
   },
   {
-    "french": "L'Espagne est au ____ sud de la France.",
+    "french": "L'Espagne est au sud de la France.",
     "german": "südlich von (außerhalb des Gebiets)",
-    "vocabulary": "au ____",
+    "vocabulary": "au sud",
     "image": null,
     "audio": null
   }

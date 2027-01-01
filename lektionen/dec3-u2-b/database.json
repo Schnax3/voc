@@ -16,7 +16,7 @@
   {
     "french": "Le 1er septembre, nous sommes rentrés des vacances. Le lendemain (=le jour après), l'école a commencé.",
     "german": "am nächsten Tag / der nächste Tag",
-    "vocabulary": "lendemain",
+    "vocabulary": "le lendemain",
     "image": null,
     "audio": null
   },
@@ -107,7 +107,7 @@
   {
     "french": "Pendant que tu t'amuses (s'amuser), moi, je travaille!",
     "german": "während",
-    "vocabulary": "Pendant que t'amuses",
+    "vocabulary": "pendant que",
     "image": null,
     "audio": null
   },
@@ -184,14 +184,14 @@
   {
     "french": "Les bonshommes marron sont autour du bonhomme rouge.",
     "german": "um… herum",
-    "vocabulary": "autour du",
+    "vocabulary": "autour de",
     "image": null,
     "audio": null
   },
   {
     "french": "Sherlock Holmes a un soupçon. Il croit savoir qui est le criminel. Il pense que c'est Untel. Il soupçonne Untel du crime (Infinitif: soupçonner qn.).",
     "german": "verdächtigen",
-    "vocabulary": "un soupçon soupçonne du soupçonner qn.",
+    "vocabulary": "soupçonner qn.",
     "image": null,
     "audio": null
   },
@@ -219,14 +219,14 @@
   {
     "french": "Le garçon dit: « J'ai fait des bêtises, je suis désolé. Pardonne-moi ___ les bêtises, s'il te plaît! » (Infinitif: pardonner qc. à qn.)",
     "german": "vergeben",
-    "vocabulary": "Pardonne -moi ___ les pardonner qc. à qn.",
+    "vocabulary": "pardonner qc. à qn.",
     "image": null,
     "audio": null
   },
   {
     "french": "La police a trouvé le voleur. Maintenant, elle va au tribunal et elle accuse l'homme du vol (Infinitif: accuser qn. de qc.)",
     "german": "anklagen",
-    "vocabulary": "accuse du accuser qn. de qc.",
+    "vocabulary": "accuser qn. de qc.",
     "image": null,
     "audio": null
   },

@@ -215,3 +215,11 @@ Pro Karte sind bis zu 2 Bilder möglich: Wenn ein Bild das Motiv nicht allein ze
 ### Level, Punkte und Erfolge
 
 Zur Motivation gibt es auf der Startseite ein Level mit Fortschrittsbalken (`lernstand.js`): richtig +10 Punkte, falsch +2, Karte erreicht Kasten 5 +25. Dazu 13 Erfolge (Serien, Anzahl Karten, gemeisterte Karten, Tagesziel, fehlerfreie Runde, Level 5). Beim Rundenende steht, wie viele Punkte es gab. In der Lektionsliste steht zusätzlich der Anteil gemeisterter Karten in Prozent. Alles liegt nur lokal im Browser (`vk:lern`).
+
+### KI-Issues: falsche Vokabeln (Schritt 2c)
+
+Meldet jemand einen Fehler in einer Vokabel (Tippfehler, falsche Übersetzung, falscher Satz), erkennt Gemini das als „Korrektur". Die Action (`ki_issue.py korrektur`) lässt Gemini passende Regeln vorschlagen, prüft sie gegen die echten Karten (eine Regel muss genau eine Karte treffen), trägt sie in `scripts/korrekturen.json` ein, wendet sie mit `apply_corrections.py` an und öffnet einen Pull Request gegen `dev`. Die Regeln überstehen so jeden Neu-Import. Unklare Meldungen bleiben ohne Änderung.
+
+### Sprachausgabe: französische Stimme wählen
+
+Gibt es zu einer Karte keine Audiodatei, liest die App den Satz mit der Stimme des Geräts vor. In den Einstellungen (Lernen) lässt sich jetzt eine der installierten französischen Stimmen wählen und testen (Standard: automatisch, fr-FR zuerst). Ist keine französische Stimme installiert, erklärt ein Hinweis, wie man sie unter Windows, Android, iPhone/Mac ergänzt. Die Auswahl steht in `vk:opt` (`voice`).

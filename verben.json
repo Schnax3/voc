@@ -18,6 +18,25 @@
    "ils ont accepté"
   ]
  },
+ "accuser qn. de qc.": {
+  "inf": "accuser",
+  "praesens": [
+   "j'accuse",
+   "tu accuses",
+   "il accuse",
+   "nous accusons",
+   "vous accusez",
+   "ils accusent"
+  ],
+  "passe_compose": [
+   "j'ai accusé",
+   "tu as accusé",
+   "il a accusé",
+   "nous avons accusé",
+   "vous avez accusé",
+   "ils ont accusé"
+  ]
+ },
  "adorer + inf.": {
   "inf": "adorer",
   "praesens": [
@@ -721,6 +740,25 @@
    "ils ont oublié"
   ]
  },
+ "pardonner qc. à qn.": {
+  "inf": "pardonner",
+  "praesens": [
+   "je pardonne",
+   "tu pardonnes",
+   "il pardonne",
+   "nous pardonnons",
+   "vous pardonnez",
+   "ils pardonnent"
+  ],
+  "passe_compose": [
+   "j'ai pardonné",
+   "tu as pardonné",
+   "il a pardonné",
+   "nous avons pardonné",
+   "vous avez pardonné",
+   "ils ont pardonné"
+  ]
+ },
  "partager qc": {
   "inf": "partager",
   "praesens": [
@@ -1289,6 +1327,25 @@
    "nous avons sonné",
    "vous avez sonné",
    "ils ont sonné"
+  ]
+ },
+ "soupçonner qn.": {
+  "inf": "soupçonner",
+  "praesens": [
+   "je soupçonne",
+   "tu soupçonnes",
+   "il soupçonne",
+   "nous soupçonnons",
+   "vous soupçonnez",
+   "ils soupçonnent"
+  ],
+  "passe_compose": [
+   "j'ai soupçonné",
+   "tu as soupçonné",
+   "il a soupçonné",
+   "nous avons soupçonné",
+   "vous avez soupçonné",
+   "ils ont soupçonné"
   ]
  },
  "surveiller": {
