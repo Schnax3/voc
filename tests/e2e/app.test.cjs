@@ -1126,6 +1126,33 @@ test('Level, Punkte und Erfolge: Punkte pro Antwort, Erfolg-Hinweis, Startseite 
   await context.close();
 });
 
+test('Sprachausgabe: französische Stimme wählbar, Test spricht mit der gewählten Stimme', async ({ browser, base }) => {
+  const { context, page } = await openApp(browser, base);
+  await page.addInitScript(() => {
+    const voices = [{ name: 'Anna', lang: 'de-DE', voiceURI: 'de1' }, { name: 'Thomas', lang: 'fr_FR', voiceURI: 'fr2' }, { name: 'Amélie', lang: 'fr-CA', voiceURI: 'fr3' }, { name: 'Audrey', lang: 'fr-FR', voiceURI: 'fr1' }];
+    speechSynthesis.getVoices = () => voices;
+    window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } }; // echte Utterances nehmen nur echte Stimmen an
+    window.__voiceUsed = [];
+    speechSynthesis.speak = u => window.__voiceUsed.push(u.voice && u.voice.voiceURI);
+  });
+  await page.reload(); await page.waitForSelector('.row');
+  await page.click('#settings'); await page.waitForSelector('#voice');
+  const options = await page.locator('#voice option').allTextContents();
+  assert.equal(options.length, 4, 'Automatisch + 3 französische Stimmen, keine deutsche');
+  assert.match(options[1], /Audrey.*fr-FR|Thomas.*fr_FR/, 'fr-FR zuerst');
+  await page.click('#voice-test');
+  assert.deepEqual(await page.evaluate(() => window.__voiceUsed), ['fr1'], 'automatisch: erste fr-FR-Stimme');
+  await page.evaluate(() => { window.__voiceUsed = []; });
+  await page.click('#voice-test'); // die Mock-Rede endet nie: dieser Klick stoppt sie nur
+  await page.selectOption('#voice', 'fr3');
+  await page.click('#voice-test');
+  assert.deepEqual(await page.evaluate(() => window.__voiceUsed), ['fr3'], 'gewählte Stimme wird benutzt');
+  assert.equal((await storage(page, 'vk:opt')).voice, 'fr3');
+  await page.reload(); await page.waitForSelector('.row'); await page.click('#settings'); await page.waitForSelector('#voice');
+  assert.equal(await page.inputValue('#voice'), 'fr3', 'Auswahl bleibt gespeichert');
+  await context.close();
+});
+
 (async () => {
   const server = await startServer();
   const browser = await chromium.launch();

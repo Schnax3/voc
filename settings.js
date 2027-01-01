@@ -169,6 +169,11 @@ function settings() {
       <p class="hint">Nach jeder Runde geht es gleich weiter. Ist nichts mehr fällig, wiederholst du schon gelernte Karten.</p>
       <label><input type="checkbox" id="typing"> Antwort vor dem Aufdecken eintippen</label>
       <label><input type="checkbox" id="auto"> Aussprache automatisch abspielen</label>
+      <div id="voice-box" hidden>
+        <label>Stimme für die Sprachausgabe <select id="voice"></select></label>
+        <div class="btns small"><button id="voice-test" type="button">Stimme testen</button></div>
+        <p class="hint" id="voice-note">Die Stimme wird genutzt, wenn es zu einer Karte keine Audiodatei gibt.</p>
+      </div>
       <label><input type="checkbox" id="retype"> Falsch getippt: Vokabel wiederholen, bis sie einmal richtig geschrieben ist</label>
       <p class="hint">Gilt für Karten mit Deutsch vorn (Antwort auf Französisch). Beim Aufdecken wird deine Eingabe geprüft. Ist sie falsch, kommt ein Fenster, bis du die Vokabel richtig schreibst. Das Eingabefeld erscheint dann auch ohne „Antwort eintippen“.</p>
       <h3>Verben konjugieren</h3>
@@ -318,6 +323,20 @@ function settings() {
   $('#typing').checked = Boolean(opt.typing); $('#auto').checked = Boolean(opt.auto); $('#retype').checked = Boolean(opt.retype);
   $('#conj-pres').checked = opt.conjPres !== false; $('#conj-pc').checked = opt.conjPc !== false;
   $('#keys-off').checked = Boolean(opt.keysOff); $('#keymap').value = opt.keymap === 'alt' ? 'alt' : 'std'; $('#keys-input').checked = Boolean(opt.keysInInput);
+  const fillVoices = () => {
+    if (!canSpeak) return;
+    const list = frenchVoices(), box = $('#voice-box');
+    box.hidden = false;
+    $('#voice').innerHTML = `<option value="">Automatisch (beste französische Stimme)</option>` + list.map(v => `<option value="${esc(v.voiceURI)}">${esc(v.name)} (${esc(v.lang)})</option>`).join('');
+    $('#voice').value = list.some(v => v.voiceURI === opt.voice) ? opt.voice : '';
+    $('#voice-test').disabled = !list.length;
+    $('#voice-note').textContent = list.length
+      ? 'Die Stimme wird genutzt, wenn es zu einer Karte keine Audiodatei gibt.'
+      : 'Auf diesem Gerät ist keine französische Stimme installiert. Windows: Einstellungen › Zeit & Sprache › Sprache › Französisch hinzufügen (mit Sprachausgabe). Android: Einstellungen › Text-to-Speech › Sprachdaten › Französisch. iPhone/Mac: Einstellungen › Bedienungshilfen › Gesprochene Inhalte › Stimmen › Französisch.';
+  };
+  if (canSpeak) { fillVoices(); speechSynthesis.onvoiceschanged = fillVoices; } // Stimmen laden oft erst nach dem Start
+  $('#voice').onchange = () => { opt = { ...opt, voice: $('#voice').value }; LS.set('vk:opt', opt); };
+  $('#voice-test').onclick = () => speak('Bonjour ! Je suis votre voix française. Comment ça va ?');
   const setLearn = () => {
     opt = { ...opt, goal: Number($('#goal').value), endless: $('#endless').checked, typing: $('#typing').checked, auto: $('#auto').checked, retype: $('#retype').checked,
       conjPres: $('#conj-pres').checked, conjPc: $('#conj-pc').checked, keysOff: $('#keys-off').checked, keymap: $('#keymap').value, keysInInput: $('#keys-input').checked };

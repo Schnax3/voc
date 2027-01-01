@@ -110,6 +110,10 @@ const play = (table, p, onFail) => {
     if (stillCurrent && onFail) onFail(); // Datei fehlt/defekt: Sprachausgabe als Ersatz
   });
 };
+// Französische Stimmen des Geräts (fr-FR zuerst). Die Auswahl steht in den Einstellungen (opt.voice = voiceURI, leer = automatisch).
+const frenchVoices = () => canSpeak ? speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().replace('_', '-').startsWith('fr'))
+  .sort((x, y) => (y.lang.replace('_', '-') === 'fr-FR') - (x.lang.replace('_', '-') === 'fr-FR') || x.name.localeCompare(y.name)) : [];
+const pickVoice = () => { const list = frenchVoices(); return list.find(v => v.voiceURI === opt.voice) || list[0] || null; };
 const speak = text => {
   if (!canSpeak || !text) return;
   if (speech) { stopAudio(); return; } // zweiter Klick stoppt die Sprachausgabe
@@ -117,8 +121,8 @@ const speak = text => {
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = 'fr-FR';
   utterance.rate = 0.9;
-  const voice = speechSynthesis.getVoices().find(v => v.lang.toLowerCase().startsWith('fr'));
-  if (voice) utterance.voice = voice;
+  const voice = pickVoice();
+  if (voice) { utterance.voice = voice; utterance.lang = voice.lang; }
   const finished = () => { if (speech === utterance) { speech = null; updateAudioButtons(); } };
   utterance.onend = finished;
   utterance.onerror = finished;
