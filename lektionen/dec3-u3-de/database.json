@@ -205,14 +205,14 @@
   {
     "french": "Lille est dans le nord de la France.",
     "german": "im Norden von (innerhalb des Gebiets)",
-    "vocabulary": "dans le",
+    "vocabulary": "dans le nord de",
     "image": null,
     "audio": null
   },
   {
     "french": "Marseille est dans le sud de la France.",
     "german": "im Süden von (innerhalb des Gebiets)",
-    "vocabulary": "dans le",
+    "vocabulary": "dans le sud de",
     "image": null,
     "audio": null
   },
